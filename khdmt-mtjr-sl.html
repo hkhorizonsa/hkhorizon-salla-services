@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>متجر كامل جاهز — إنشاء متجر إلكتروني</title>
+<meta name="description" content="متجر كامل جاهز: إنشاء متجر إلكتروني وتجهيزه بالكامل، ونختار لك المنصة الأنسب لنشاطك بعد الطلب ونوجهك. باقات 50 و149 و299 و599 ر.س شاملة ضريبة القيمة المضافة والدفع 100% مقدمًا عبر رابط دفع بيلينك آمن (Apple Pay أو مدى أو Visa أو Mastercard). باقة الإنشاء الأساسي 50 ر.س حتى 5 منتجات وتُخصم من الترقية خلال 14 يومًا. تفعيل وسيلة الدفع خيار مجاني من عندنا في كل الباقات 50 و149 و299 و599 ر.س دون أي رسم إضافي، تختار نعم أو لا في نموذج الطلب. اشتراك المنصة لتفعيل الدفع يُدفع للمنصة مباشرة وهو خارج قيمة باقاتنا، إضافة إلى رسوم عمليات الدفع على كل طلب. خدمتنا هي إنشاء المتجر وإضافة المنتجات وضبط الثيم والإعدادات حسب الباقة فقط. خدمة من شركة إتش كي هورايزن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fc; --surface:#fff; --surface2:#ececf7;
+  --ink:#17143a; --muted:#5b5e7d; --line:#dddaf0;
+  --teal:#191344; --teal2:#6d28d9; --mint:#00c9a7; --mint-soft:#ece9ff;
+  --amber:#f5a300; --danger:#b3261e; --wa:#1faa55; --wa-dark:#178a44;
+  --violet:#7c3aed; --blue:#2563eb; --gold:#ffb020;
+  --grad:linear-gradient(120deg,#7c3aed,#4338ca 55%,#2563eb);
+  --shadow:0 14px 36px rgba(49,32,120,.14); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0c22; --surface:#151737; --surface2:#1b1e42;
+    --ink:#f0efff; --muted:#b3b5d6; --line:#2c2f5e;
+    --teal:#241d63; --teal2:#a78bfa; --mint:#2ee6c8; --mint-soft:#26205c;
+    --shadow:0 14px 36px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:17px;line-height:1.7;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3{font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{padding:44px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;
+  padding:13px 24px;border-radius:15px;border:0;cursor:pointer;text-decoration:none;
+  font-family:inherit;font-size:17.5px;font-weight:700;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 26px rgba(109,40,217,.35);width:100%}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-primary svg{flex:none}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;min-height:62px}
+.brand{font-family:"Tajawal",sans-serif;font-weight:900;font-size:20px;text-decoration:none;color:var(--ink);
+  display:flex;align-items:center;gap:10px}
+.brand .mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#00c9a7);color:#fff;display:grid;place-items:center;flex:none}
+.brand small{display:block;font-family:"IBM Plex Sans Arabic";font-weight:500;font-size:12px;color:var(--muted);line-height:1.2}
+.nav-cta{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:48px;padding:9px 16px;white-space:nowrap;flex:none;border-radius:13px;background:var(--grad);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(109,40,217,.32);text-decoration:none}
+
+/* Hero — compact, packages right after */
+.hero{position:relative;overflow:hidden;background:radial-gradient(760px 380px at 88% -12%,rgba(0,201,167,.4),transparent 62%),
+  radial-gradient(620px 340px at 4% 112%,rgba(255,176,32,.22),transparent 60%),
+  linear-gradient(135deg,#0d0b2e,#241259 46%,#4c1d95 76%,#065f5b);color:#f2f0ff;padding:42px 0 38px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);
+  background-size:24px 24px;opacity:.35;-webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);mask-image:linear-gradient(180deg,#000,transparent 78%)}
+.hero .wrap{position:relative;z-index:1}
+.hero .badge{display:inline-block;background:rgba(255,176,32,.14);border:1px solid rgba(255,196,64,.55);color:#ffe9bd;
+  padding:5px 16px;border-radius:999px;font-weight:600;font-size:14.5px}
+.hero .badge b{color:#ffd27a}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:900;margin:16px 0 8px}
+.hero h1 .hl{background:linear-gradient(92deg,#5eead4,#a78bfa 55%,#ffc94d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;color:#d9d6f7;font-size:clamp(16.5px,2.4vw,19px);max-width:620px}
+.how{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.how span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 16px;font-weight:600;font-size:15px}
+.how b{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffc94d,#f97316);color:#3a1d00;
+  display:grid;place-items:center;font-family:"Tajawal";font-size:14px;flex:none}
+
+/* Packages */
+.sec-title{text-align:center;font-size:clamp(26px,4.5vw,34px);font-weight:900;margin-bottom:6px}
+.sec-sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:600px}
+.pack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.pack{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px 20px;display:flex;flex-direction:column;position:relative}
+.pack.featured{border:2.5px solid var(--teal2);box-shadow:var(--shadow)}
+.pack .tag{position:absolute;top:-14px;inset-inline-start:18px;background:var(--amber);color:#4a3200;
+  font-weight:800;font-size:13.5px;padding:3px 14px;border-radius:999px}
+.pack h3{font-size:22px;font-weight:900}
+.pack .for{color:var(--muted);font-size:14.5px;margin:2px 0 12px;min-height:48px}
+.price{display:flex;align-items:baseline;gap:6px}
+.price .amount{font-family:"Tajawal";font-size:42px;font-weight:900;line-height:1}
+.price .cur{font-weight:700;color:var(--muted)}
+.price .was{color:var(--muted);text-decoration:line-through}
+.vat{display:inline-block;background:var(--mint-soft);color:var(--teal2);font-weight:700;
+  font-size:12.5px;padding:1px 9px;border-radius:999px;margin-top:7px}
+@media (prefers-color-scheme:dark){.vat{color:var(--mint)}}
+.pack ul{list-style:none;margin:16px 0 14px;padding:0;display:grid;gap:8px;font-size:15px;flex:1}
+.pack li{display:flex;gap:8px;align-items:flex-start}
+.pack li svg{color:var(--teal2);flex:none;margin-top:5px}
+@media (prefers-color-scheme:dark){.pack li svg{color:var(--mint)}}
+.pack li.no{color:var(--muted)}
+.pack li.no svg{color:var(--danger)}
+.basic-terms{background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.basic-terms b{color:var(--ink);display:block;margin-bottom:3px}
+.pack .basic-terms ul{list-style:disc;margin:0;padding-inline-start:17px;display:grid;gap:2px;flex:none;font-size:13.5px}
+.pack .basic-terms li{display:list-item}
+.upgrade-credit{background:linear-gradient(120deg,color-mix(in srgb,var(--mint) 16%,var(--surface)),color-mix(in srgb,var(--gold) 16%,var(--surface)));
+  border:1.5px solid var(--mint);border-radius:12px;padding:11px 13px;margin:0 0 14px;font-size:14.5px;line-height:1.65}
+.upgrade-credit b{color:var(--teal2)}
+@media (prefers-color-scheme:dark){.upgrade-credit b{color:var(--mint)}}
+.pay-condition{background:color-mix(in srgb,var(--gold) 14%,var(--surface));
+  border:1.5px solid var(--amber);border-radius:12px;padding:11px 13px;margin:0 0 14px;font-size:14.5px;line-height:1.65}
+.pay-condition b{color:var(--ink)}
+.platform-clause{background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1.5px solid var(--amber);
+  border-radius:14px;padding:14px 18px;color:var(--ink);font-size:15.5px;line-height:1.75;text-align:start}
+.platform-clause b{color:var(--ink)}
+.due-now{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+.due-now b{color:var(--ink)}
+@media(max-width:980px){.pack-grid{grid-template-columns:1fr 1fr}.pack .for{min-height:0}}
+@media(max-width:560px){.pack-grid{grid-template-columns:1fr}}
+.notes{max-width:820px;margin:26px auto 0;text-align:center;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.notes b{color:var(--ink)}
+
+/* Order form */
+#order{background:var(--surface2)}
+.order-card{max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.order-card h3{font-size:18px;font-weight:800;margin:22px 0 12px}
+.order-card h3:first-child{margin-top:0}
+.pack-choice,.pay-choice{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.pay-free-note{margin:11px 0 0;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1.5px solid var(--amber);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.65}
+.choice .box .free{float:inline-end;background:var(--mint);color:#04332a;font-weight:800;font-size:12.5px;padding:1px 10px;border-radius:999px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.choice .box{display:block;border:2px solid var(--line);border-radius:15px;padding:12px 15px;cursor:pointer;min-height:70px}
+.choice .box b{font-family:"Tajawal";font-size:16.5px;display:block;line-height:1.4}
+.choice .box span{color:var(--muted);font-size:13.5px}
+.choice .box .p{float:inline-end;font-family:"Tajawal";font-weight:900;font-size:18px;color:var(--teal2)}
+@media (prefers-color-scheme:dark){.choice .box .p{color:var(--mint)}}
+.choice input:checked + .box{border-color:var(--mint);background:var(--mint-soft)}
+.choice input:focus-visible + .box{outline:3px solid var(--amber);outline-offset:2px}
+.fields{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:15px}
+.field label .req{color:var(--danger)}
+.field input{font-family:inherit;font-size:16.5px;color:var(--ink);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;width:100%}
+.field input:focus{outline:2px solid var(--mint);border-color:var(--mint)}
+.field .err{display:none;color:var(--danger);font-size:14px;font-weight:600}
+.field.invalid input{border-color:var(--danger)}
+.field.invalid .err{display:block}
+.terms{background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:16px}
+.terms ul{margin:0 0 13px;padding-inline-start:19px;color:var(--muted);font-size:14.5px;display:grid;gap:3px}
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px;border-radius:12px;
+  background:var(--surface);border:2px solid var(--line);font-weight:700;min-height:52px}
+.agree input{width:24px;height:24px;flex:none;margin-top:3px;accent-color:var(--teal2)}
+.agree.checked{border-color:var(--mint)}
+.terms .err{display:none;color:var(--danger);font-size:14px;font-weight:600;margin-top:8px}
+.terms.invalid .agree{border-color:var(--danger)}
+.terms.invalid .err{display:block}
+.summary{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:baseline;
+  margin:20px 0 6px;padding:14px 16px;background:var(--mint-soft);border-radius:14px;font-size:15.5px}
+.summary span{color:var(--muted)}
+.summary b{font-family:"Tajawal";font-size:17px}
+.summary .total b{font-size:22px;color:var(--teal2)}
+@media (prefers-color-scheme:dark){.summary .total b{color:var(--mint)}}
+.pay-note{color:var(--muted);font-size:14.5px;margin:8px 0 10px;text-align:center}
+.pay-methods{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
+.pay-methods span{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 14px;font-weight:800;font-size:14.5px;direction:ltr}
+.pay-methods .mada{color:var(--teal2)}
+@media (prefers-color-scheme:dark){.pay-methods .mada{color:var(--mint)}}
+@media(max-width:560px){.pack-choice,.pay-choice{grid-template-columns:1fr}.order-card{padding:20px 16px}}
+
+/* Confirmation */
+.confirm{display:none;margin-top:20px;background:var(--mint-soft);border:2px solid var(--mint);
+  border-radius:16px;padding:20px}
+.confirm.show{display:block}
+.confirm h3{margin:0 0 10px;font-size:20px;font-weight:900;display:flex;align-items:center;gap:9px}
+.confirm h3 svg{color:var(--teal2);flex:none}
+@media (prefers-color-scheme:dark){.confirm h3 svg{color:var(--mint)}}
+.confirm dl{margin:0;display:grid;gap:6px;font-size:15.5px}
+.confirm dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.confirm dt{color:var(--muted)}
+.confirm dd{margin:0;font-weight:700;text-align:end}
+.confirm p{margin:14px 0 0;color:var(--muted);font-size:15px}
+.confirm .btn{margin-top:16px;background:var(--surface);color:var(--teal2);border:2px solid var(--teal2);box-shadow:none}
+@media (prefers-color-scheme:dark){.confirm .btn{color:var(--mint);border-color:var(--mint)}}
+.btn-primary:disabled{opacity:.65;cursor:wait;transform:none;filter:none}
+.confirm.sending{border-color:var(--amber);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.confirm.sending h3 svg{color:var(--amber);animation:sendpulse 1s ease-in-out infinite}
+.confirm.error{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--surface))}
+.confirm.error h3{color:var(--danger)}
+.confirm.error h3 svg{color:var(--danger)}
+@keyframes sendpulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.confirm.sending h3 svg{animation:none}}
+.confirm .pay-now{display:none;width:100%;min-height:66px;margin-top:18px;border:0;
+  background:linear-gradient(120deg,#ffb020,#f97316);color:#3a1d00;font-size:21px;font-weight:900;
+  box-shadow:0 14px 30px rgba(249,115,22,.45)}
+.confirm .pay-now.show{display:flex}
+.confirm .pay-now:hover{filter:brightness(1.06)}
+
+/* FAQ */
+.faq{max-width:720px;margin:0 auto;display:grid;gap:11px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:2px 20px}
+summary{cursor:pointer;font-weight:800;font-family:"Tajawal";font-size:16.5px;padding:15px 0;min-height:52px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .chev{flex:none;color:var(--teal2);transition:transform .2s}
+@media (prefers-color-scheme:dark){summary .chev{color:var(--mint)}}
+details[open ] summary .chev{transform:rotate(180deg)}
+details p{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+
+footer{background:var(--teal);color:#cdeee4;padding:30px 0;text-align:center}
+footer .brand{color:#fff;justify-content:center}
+footer p{margin:8px auto 0;font-size:14px;color:#9fd3c4;max-width:640px}
+
+
+/* Chat assistant */
+.chat-fab{position:fixed;inset-inline-end:18px;z-index:70;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;font-family:inherit;
+  font-weight:800;font-size:16.5px;border:0;cursor:pointer;border-radius:999px;padding:14px 22px;min-height:58px;
+  box-shadow:0 14px 32px rgba(0,60,50,.4)}
+.chat-fab:hover{background:var(--teal2)}
+.chat-fab:active{transform:scale(.97)}
+.chat-fab svg{color:var(--mint);flex:none}
+.chat-panel{position:fixed;inset-inline-end:18px;z-index:71;display:none;flex-direction:column;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(384px,calc(100vw - 32px));height:min(600px,calc(100dvh - 110px));
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 26px 60px rgba(0,40,32,.35);overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{background:linear-gradient(140deg,#00382e,#00695c);color:#eafff8;padding:15px 18px;
+  display:flex;align-items:center;gap:11px}
+.chat-head .avatar{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;color:var(--mint);flex:none}
+.chat-head b{font-family:"Tajawal";font-size:17.5px;display:block;line-height:1.3}
+.chat-head .bot-tag{display:inline-block;background:var(--amber);color:#4a3200;font-size:11.5px;
+  font-weight:800;border-radius:999px;padding:0 9px;margin-inline-start:7px;vertical-align:middle}
+.chat-head small{color:#bfe6da;font-size:13px;display:block}
+.chat-close{margin-inline-start:auto;background:rgba(255,255,255,.14);color:#fff;border:0;cursor:pointer;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:86%;padding:11px 15px;border-radius:17px;font-size:15.5px;line-height:1.65;white-space:pre-line}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-inline-start-radius:5px;align-self:flex-start}
+.msg.user{background:var(--teal);color:#eafff8;border-bottom-inline-end-radius:5px;align-self:flex-end}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:11px 14px 4px;background:var(--surface)}
+.chat-quick button{font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;
+  padding:8px 14px;border-radius:999px;border:1.5px solid var(--teal2);background:var(--mint-soft);color:var(--teal2)}
+@media (prefers-color-scheme:dark){.chat-quick button{color:var(--mint);border-color:var(--mint)}}
+.chat-quick button:hover{background:var(--mint);color:#04332a}
+.chat-order{margin:10px 14px 0;width:calc(100% - 28px);min-height:50px;font-size:16px}
+.chat-form{display:flex;gap:9px;padding:12px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--surface)}
+.chat-form input{flex:1;font-family:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;min-height:50px;min-width:0}
+.chat-form input:focus{outline:2px solid var(--mint);border-color:var(--mint)}
+.chat-send{background:var(--mint);color:#04332a;border:0;cursor:pointer;font-family:inherit;font-weight:800;
+  font-size:15.5px;border-radius:13px;padding:11px 18px;min-height:50px;flex:none}
+@media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
+@media(max-width:560px){.brand{font-size:18px;gap:8px}.brand .mark{width:34px;height:34px}.brand small{font-size:11px;white-space:nowrap}.nav{gap:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,summary .chev{transition:none}}
+/* ===== Attractive professional palette: indigo/violet + teal + gold ===== */
+::selection{background:#7c3aed;color:#fff}
+.sec-title::after{content:"";display:block;width:64px;height:5px;border-radius:99px;margin:12px auto 0;
+  background:linear-gradient(90deg,#00c9a7,#7c3aed,#ffb020)}
+.pack{transition:transform .18s,box-shadow .18s,border-color .18s}
+.pack::before{content:"";position:absolute;top:0;inset-inline:0;height:6px;border-radius:20px 20px 0 0}
+.pack:nth-child(1)::before{background:linear-gradient(90deg,#00c9a7,#0ea5a4)}
+.pack:nth-child(2)::before{background:linear-gradient(90deg,#2563eb,#06b6d4)}
+.pack:nth-child(4)::before{background:linear-gradient(90deg,#e11d63,#f97316)}
+.pack:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c4b5fd}
+.pack:nth-child(1) .price .amount{color:#009e82}
+.pack:nth-child(2) .price .amount{color:#2563eb}
+.pack:nth-child(4) .price .amount{color:#e11d63}
+.pack:nth-child(1) li svg{color:#009e82}
+.pack:nth-child(2) li svg{color:#2563eb}
+.pack:nth-child(4) li svg{color:#e11d63}
+.pack li.no svg{color:var(--danger)}
+/* Featured package: dark premium card so the main offer pops */
+.pack.featured{background:linear-gradient(165deg,#1e1656,#3b1470 58%,#123b6d);color:#fff;border-color:transparent;
+  box-shadow:0 24px 48px rgba(76,29,149,.38)}
+.pack.featured::before{background:linear-gradient(90deg,#ffb020,#f97316,#e11d63)}
+.pack.featured .tag{background:linear-gradient(90deg,#ffc94d,#f97316);color:#3a1d00;box-shadow:0 8px 18px rgba(249,115,22,.4)}
+.pack.featured .for{color:#cfcbf2}
+.pack.featured .price .amount{color:#ffc94d}
+.pack.featured .price .cur{color:#cfcbf2}
+.pack.featured .price .was{color:#a49fd0}
+.pack.featured .vat{background:rgba(255,176,32,.18);color:#ffd27a}
+.pack.featured li{color:#eceaff}
+.pack.featured li svg{color:#2ee6c8}
+.pack.featured .due-now{color:#cfcbf2}
+.pack.featured .due-now b{color:#fff}
+.pack.featured .btn-primary{background:linear-gradient(120deg,#ffb020,#f97316);color:#3a1d00;
+  box-shadow:0 12px 26px rgba(249,115,22,.45)}
+/* Order + form accents */
+#order{background:linear-gradient(180deg,#e9e7ff,var(--bg) 82%)}
+@media (prefers-color-scheme:dark){#order{background:linear-gradient(180deg,#191544,var(--bg) 82%)}}
+.choice input:checked + .box{border-color:var(--violet);background:var(--mint-soft);box-shadow:0 8px 20px rgba(109,40,217,.16)}
+.field input:focus{outline:2px solid var(--violet);border-color:var(--violet)}
+.agree.checked{border-color:var(--violet)}
+.summary{background:linear-gradient(120deg,var(--mint-soft),color-mix(in srgb,var(--mint) 16%,var(--surface)))}
+.pay-methods .mada{color:#009e82}
+.confirm{background:color-mix(in srgb,var(--mint) 11%,var(--surface))}
+details[open]{border-color:#c4b5fd}
+footer{background:linear-gradient(135deg,#0d0b2e,#2a1668 60%,#065f5b);color:#d9d6f7}
+footer p{color:#b9b4e6}
+/* Chat */
+.chat-fab{background:var(--grad);box-shadow:0 14px 32px rgba(76,29,149,.45)}
+.chat-fab:hover{background:var(--grad);filter:brightness(1.1)}
+.chat-fab svg{color:#ffc94d}
+.chat-head{background:linear-gradient(135deg,#171144,#4c1d95 62%,#065f5b);color:#f2f0ff}
+.chat-head .avatar{color:#ffc94d}
+.chat-head small{color:#cfcbf2}
+.msg.user{background:#5b21b6;color:#f5f2ff}
+.chat-quick button{border-color:#c4b5fd;background:var(--mint-soft);color:var(--teal2)}
+.chat-quick button:hover{background:var(--violet);color:#fff}
+.chat-form input:focus{outline:2px solid var(--violet);border-color:var(--violet)}
+.chat-send{background:var(--grad);color:#fff}
+@media (prefers-reduced-motion:reduce){.pack{transition:none}.pack:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.2-3h13.6L20 7"/><path d="M4 7h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 9z"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-5h5v5"/></svg>
+      </span>
+      <span>متجر كامل جاهز<small>خدمة من شركة إتش كي هورايزن HK Horizon</small></span>
+    </a>
+    <a class="nav-cta" href="#order">اطلب الآن</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">عرض إطلاق لأول 10 عملاء — <b>إنشاء المتجر الأساسي 50 ر.س تُخصم من الترقية</b></span>
+    <h1>متجرك الإلكتروني <span class="hl">جاهز للبيع</span></h1>
+    <p>نجهّز لك متجرًا كاملًا جاهزًا للبيع، ونختار لك المنصة الأنسب لنشاطك بعد الطلب ونوجهك خطوة بخطوة. اختر باقتك واملأ النموذج المختصر، وادفع مباشرة عبر رابط دفع بيلينك آمن (Apple Pay أو مدى mada أو Visa أو Mastercard)، ونجهّز متجرك باسمك وحسابك. الدفع 100% مقدمًا.</p>
+    <div class="how" aria-label="خطوات الطلب">
+      <span><b>1</b> اختر الباقة</span>
+      <span><b>2</b> عبّ النموذج</span>
+      <span><b>3</b> ادفع مباشرة عبر بيلينك</span>
+      <span><b>4</b> نجهّز متجرك</span>
+    </div>
+  </div>
+</div>
+
+<section id="packages" style="padding-top:36px">
+  <div class="wrap">
+    <h2 class="sec-title">اختر باقتك</h2>
+    <p class="sec-sub">اضغط «اختر هذه الباقة» وكمّل النموذج المختصر تحت — دقيقة واحدة وتخلص، ونختار لك المنصة الأنسب لنشاطك بعد الطلب.</p>
+
+    <div class="pack-grid">
+      <article class="pack">
+        <h3>إنشاء المتجر الأساسي</h3>
+        <p class="for">نفتح متجرك ونضبط الأساسيات ونضيف أول منتجاتك، فيفتح وفيه ما تبيعه من أول يوم.</p>
+        <div class="price"><span class="amount">50</span><span class="cur">ر.س</span></div>
+        <span class="vat">شاملة ضريبة القيمة المضافة</span>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>فتح حساب المتجر وإعداد أساسي: الاسم والأقسام والصفحات الأساسية</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>إضافة حتى 5 منتجات بصورك وبياناتك</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>خيار تفعيل وسيلة دفع مجانًا عند اختيارك «نعم» في نموذج الطلب — دون أي رسم إضافي من عندنا</li>
+          <li class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>بدون ضبط الشحن ولا تجربة طلب كاملة ولا صفحات وسياسات — هذه في «انطلاقة» فأعلى</li>
+        </ul>
+        <p class="pay-condition"><b>تنبيه صريح قبل الدفع:</b> تفعيل وسيلة الدفع <b>خيار مجاني من عندنا في كل الباقات</b> (50 و149 و299 و599 ر.س) دون أي رسم إضافي — اختر «نعم» أو «لا» في نموذج الطلب ولا يتغير مبلغ باقتك. أما اشتراك المنصة لتفعيل الدفع فيُدفع للمنصة مباشرة وهو خارج قيمة باقاتنا، إضافة إلى رسوم عمليات الدفع على كل طلب. خدمتنا هي إنشاء المتجر وإضافة المنتجات وضبط الثيم والإعدادات حسب الباقة فقط.</p>
+        <p class="upgrade-credit"><b>الـ50 ر.س عربون ترقية لا خسارة:</b> تُخصم كاملة من أي ترقية لباقة انطلاقة (149) أو متجر كامل جاهز (299) أو إطلاق ونمو (599) خلال 14 يومًا من الإنشاء.</p>
+        <div class="basic-terms">
+          <b>بشروط التزام:</b>
+          <ul>
+            <li>التسجيل من رابطنا (قد تدفع المنصة لنا عمولة مقابل ذلك، دون أي تكلفة إضافية عليك)</li>
+            <li>إرسال بيانات نشاطك كاملة قبل بدء التنفيذ — ويُلغى الطلب إذا تأخرت أكثر من 7 أيام</li>
+            <li>إنشاء أساسي واحد لكل تاجر</li>
+            <li>أولوية التنفيذ للباقات الأعلى</li>
+          </ul>
+        </div>
+        <p class="due-now">الدفع كاملًا مقدمًا (100%): <b>50 ر.س</b></p>
+        <a class="btn btn-primary" href="#order" data-pick="basic">اختر إنشاء المتجر الأساسي</a>
+      </article>
+
+      <article class="pack">
+        <h3>انطلاقة</h3>
+        <p class="for">كل ما في الأساسي، ومعه منتجات أكثر وشحن وتجربة طلب وصفحات وسياسات — بداية متكاملة، وتفعيل وسيلة الدفع خيار مجاني كما في كل الباقات.</p>
+        <div class="price"><span class="amount">149</span><span class="cur">ر.س</span></div>
+        <span class="vat">شاملة ضريبة القيمة المضافة</span>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>إعداد المتجر والأقسام + خيار تفعيل وسيلة دفع مجانًا عند اختيارك «نعم» في نموذج الطلب (اشتراك المنصة لتفعيل الدفع منفصل، يدفعه التاجر للمنصة مباشرة وهو خارج قيمة الباقة — البند الموحّد أسفل الباقات)</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>حتى 10 منتجات بصورك وبياناتك (ضعف الأساسي)</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>ضبط الشحن + تجربة طلب كاملة قبل التسليم</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>صفحات وسياسات المتجر</li>
+        </ul>
+        <p class="due-now">الدفع كاملًا مقدمًا (100%): <b>149 ر.س</b></p>
+        <a class="btn btn-primary" href="#order" data-pick="launch">اختر انطلاقة</a>
+      </article>
+
+      <article class="pack featured">
+        <span class="tag">الباقة الرئيسية</span>
+        <h3>متجر كامل جاهز</h3>
+        <p class="for">متجر مجهز بالكامل يستقبل طلبات من أول يوم.</p>
+        <div class="price"><span class="amount">299</span><span class="cur">ر.س</span><span class="was">699</span></div>
+        <span class="vat">شاملة ضريبة القيمة المضافة</span>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>كل ما في «انطلاقة» + حتى 30 منتجًا — وتفعيل وسيلة الدفع خيار مجاني كما في كل الباقات</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 بنرات وكوبون أول طلب</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>تدريب 45 دقيقة على إدارة متجرك</li>
+        </ul>
+        <p class="due-now">الدفع كاملًا مقدمًا (100%): <b>299 ر.س</b></p>
+        <a class="btn btn-primary" href="#order" data-pick="full">اختر متجر كامل جاهز</a>
+      </article>
+
+      <article class="pack">
+        <h3>إطلاق ونمو</h3>
+        <p class="for">لمن يجهز للتسويق والإعلانات من البداية.</p>
+        <div class="price"><span class="amount">599</span><span class="cur">ر.س</span><span class="was">1,299</span></div>
+        <span class="vat">شاملة ضريبة القيمة المضافة</span>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>كل ما في «متجر كامل جاهز» + حتى 60 منتجًا — وتفعيل وسيلة الدفع خيار مجاني كما في كل الباقات</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>ربط بكسلات Meta وTikTok وGoogle</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>دعم 30 يومًا وقائمة إطلاق وتسويق</li>
+        </ul>
+        <p class="due-now">الدفع كاملًا مقدمًا (100%): <b>599 ر.س</b></p>
+        <a class="btn btn-primary" href="#order" data-pick="growth">اختر إطلاق ونمو</a>
+      </article>
+    </div>
+
+    <div class="notes">
+      <p style="margin:0"><b>اشتراك المنصة والدومين على التاجر</b> ويدفعهما مباشرة للمنصة، والمتجر باسمه وحسابه من أول يوم — أسعارنا مقابل خدمة التجهيز فقط، وتصدر بها فاتورة ضريبية من شركة إتش كي هورايزن.</p>
+      <p class="platform-clause" style="margin:0"><b>بند موحّد لكل الفئات — كن على بيّنة قبل الدفع:</b> تفعيل وسيلة الدفع خيار مجاني من عندنا في كل الباقات (50 و149 و299 و599 ر.س) دون أي رسم إضافي، تختار «نعم أفعّل لي وسيلة الدفع» أو «لا بدون تفعيل» في نموذج الطلب ولا يتغير مبلغ باقتك ولا رابط دفعها. اشتراك المنصة لتفعيل الدفع يُدفع للمنصة مباشرة وهو خارج قيمة باقاتنا، إضافة إلى رسوم عمليات الدفع على كل طلب. خدمتنا هي إنشاء المتجر وإضافة المنتجات وضبط الثيم والإعدادات حسب الباقة فقط.</p>
+      <p style="margin:0">عند التسجيل من رابطنا، قد تدفع المنصة لنا عمولة مقابل مساعدة التجار على الانطلاق — دون أي تكلفة إضافية عليك.</p>
+      <p style="margin:0"><b>الدفع 100% مقدمًا مباشرة بعد تعبئة بيانات الطلب</b> عبر رابط دفع بيلينك آمن خاص بالباقة التي اخترتها (Apple Pay أو مدى mada أو Visa أو Mastercard) — تنتقل لصفحة الدفع فور إرسال النموذج.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2 class="sec-title">أو أكمل طلبك بالنموذج</h2>
+    <p class="sec-sub">اختر باقتك وخيار تفعيل وسيلة الدفع المجاني، وثلاثة حقول فقط، واضغط «إرسال الطلب والدفع الآن» فيصلنا طلبك مباشرة وتنتقل فورًا إلى صفحة الدفع الآمنة في بيلينك لإتمام دفع باقتك.</p>
+
+    <form id="orderForm" class="order-card" novalidate>
+      <h3>1) باقتك</h3>
+      <div class="pack-choice" role="radiogroup" aria-label="اختيار الباقة">
+        <label class="choice">
+          <input type="radio" name="pack" value="basic">
+          <span class="box"><span class="p">50 ر.س</span><b>إنشاء المتجر الأساسي</b><span>إعداد أساسي + حتى 5 منتجات + خيار تفعيل وسيلة دفع مجانًا — شاملة الضريبة، وتُخصم من الترقية خلال 14 يومًا</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="pack" value="launch">
+          <span class="box"><span class="p">149 ر.س</span><b>انطلاقة</b><span>حتى 10 منتجات + خيار تفعيل وسيلة دفع مجانًا + ضبط الشحن + تجربة طلب كاملة + صفحات وسياسات — شاملة الضريبة</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="pack" value="full" checked>
+          <span class="box"><span class="p">299 ر.س</span><b>متجر كامل جاهز ★</b><span>حتى 30 منتجًا + خيار تفعيل وسيلة دفع مجانًا — الباقة الرئيسية، شاملة الضريبة</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="pack" value="growth">
+          <span class="box"><span class="p">599 ر.س</span><b>إطلاق ونمو</b><span>حتى 60 منتجًا + خيار تفعيل وسيلة دفع مجانًا — شاملة الضريبة</span></span>
+        </label>
+      </div>
+
+      <h3>2) تفعيل وسيلة دفع</h3>
+      <div class="pay-choice" role="radiogroup" aria-label="تفعيل وسيلة دفع">
+        <label class="choice">
+          <input type="radio" name="payActivate" value="yes" checked>
+          <span class="box"><span class="free">مجانًا</span><b>نعم، أفعّل لي وسيلة الدفع</b><span>نفعّلها لك ضمن تجهيز متجرك دون أي رسم إضافي من عندنا، في أي باقة اخترتها</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="payActivate" value="no">
+          <span class="box"><b>لا، بدون تفعيل</b><span>نجهّز متجرك دون تفعيل وسيلة دفع، وتقدر تفعّلها لاحقًا متى ما احتجتها</span></span>
+        </label>
+      </div>
+      <p class="pay-free-note"><b>ملاحظة واضحة قبل الدفع:</b> تفعيل وسيلة الدفع خدمة مجانية من عندنا في كل الباقات (50 و149 و299 و599 ر.س) دون أي رسم إضافي، فلا يتغير مبلغ باقتك ولا رابط دفعها أيًا كان اختيارك. أما اشتراك المنصة لتفعيل الدفع فيُدفع للمنصة مباشرة وهو خارج قيمة باقاتنا، إضافة إلى رسوم عمليات الدفع على كل طلب.</p>
+      <p class="pay-free-note" id="payYesNote" role="status"><b>تفعيلنا مجاني، واشتراك المنصة لتفعيل الدفع يبدأ من 99 ريالًا شهريًا حسب المنصة الأنسب لنشاطك، يُدفع للمنصة نفسها مباشرة وليس لنا، إضافة إلى رسوم عمليات الدفع على كل طلب.</b></p>
+
+      <h3>3) بياناتك</h3>
+      <div class="fields">
+        <div class="field" id="f-name">
+          <label for="name">الاسم <span class="req">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: محمد العتيبي">
+          <span class="err">فضلًا اكتب اسمك</span>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">رقم الجوال <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right">
+          <span class="err">فضلًا اكتب رقم جوال صحيح</span>
+        </div>
+        <div class="field" id="f-biz">
+          <label for="biz">اسم النشاط / المتجر <span class="req">*</span></label>
+          <input id="biz" name="biz" type="text" placeholder="مثال: متجر العطور الفاخرة">
+          <span class="err">فضلًا اكتب اسم نشاطك أو متجرك</span>
+        </div>
+      </div>
+
+      <h3>4) الموافقة</h3>
+      <div class="terms" id="termsBox">
+        <ul>
+          <li>اشتراك المنصة والدومين على حسابي وأدفعهما مباشرة للمنصة، والمتجر باسمي وحسابي، والعمل بصلاحيات وصول أمنحها — لا بكلمة المرور.</li>
+          <li>باقة إنشاء المتجر الأساسية (50 ر.س شاملة الضريبة) إعداد أساسي <b>ويشمل إضافة حتى 5 منتجات بصوري وبياناتي، وخيار تفعيل وسيلة دفع مجانًا عند اختياري «نعم» في النموذج</b>، وبشروط التزام: التسجيل من رابط صاحب الخدمة (وقد تدفع المنصة له عمولة دون تكلفة إضافية عليّ)، إرسال بيانات نشاطي كاملة قبل بدء التنفيذ (ويُلغى الطلب إذا تأخرت أكثر من 7 أيام)، إنشاء أساسي واحد لكل تاجر، وأولوية التنفيذ للباقات الأعلى. وتُخصم الـ50 ر.س كاملة من أي ترقية لباقة 149 أو 299 أو 599 ر.س خلال 14 يومًا من الإنشاء.</li>
+          <li>تفعيل وسيلة الدفع خيار مجاني من عندنا في كل الباقات (50 و149 و299 و599 ر.س) دون أي رسم إضافي، واختياري «نعم أفعّل لي وسيلة الدفع» أو «لا بدون تفعيل» في النموذج لا يغيّر مبلغ الباقة ولا رابط دفعها. وأعلم بالبند الموحّد: اشتراك المنصة لتفعيل الدفع يُدفع للمنصة مباشرة وهو خارج قيمة باقاتنا، إضافة إلى رسوم عمليات الدفع على كل طلب. خدمتنا هي إنشاء المتجر وإضافة المنتجات وضبط الثيم والإعدادات حسب الباقة فقط.</li>
+          <li>جميع الباقات شاملة ضريبة القيمة المضافة وتُدفع <b>100% مقدمًا</b> مباشرة بعد تعبئة بيانات الطلب وإرساله، عبر رابط دفع بيلينك آمن (Apple Pay أو مدى mada أو Visa أو Mastercard)، وفاتورة ضريبية من شركة إتش كي هورايزن.</li>
+          <li>صور منتجاتي وأسعارها مني، ولا توجد وعود بمبيعات.</li>
+        </ul>
+        <label class="agree" id="agreeLabel">
+          <input type="checkbox" id="agree">
+          <span>أوافق على الشروط أعلاه وأطلب تنفيذ الباقة المختارة</span>
+        </label>
+        <span class="err">فضلًا وافق على الشروط لإتمام الطلب</span>
+      </div>
+
+      <div class="summary" aria-live="polite">
+        <span>الباقة: <b id="sumPack">متجر كامل جاهز</b></span>
+        <span>تفعيل وسيلة دفع: <b id="sumPay">نعم، أفعّل لي وسيلة الدفع (مجانًا)</b></span>
+        <span class="total">المستحق الآن كاملًا (100% مقدمًا): <b id="sumDue">299 ر.س</b></span>
+      </div>
+      <p class="pay-note" id="payNote">بعد إرسال النموذج تنتقل مباشرة إلى رابط دفع بيلينك آمن لإتمام الدفع (Apple Pay أو مدى mada أو Visa أو Mastercard)، ولا نجمع بيانات بطاقتك داخل هذه الصفحة.</p>
+      <div class="pay-methods" aria-label="طرق الدفع المتاحة"><span>Apple&nbsp;Pay</span><span class="mada">mada مدى</span><span>Visa</span><span>Mastercard</span></div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn"><span id="submitText">إرسال الطلب والدفع الآن</span></button>
+      <div class="confirm" id="confirmBox" role="status" aria-live="polite">
+        <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span id="confirmTitle">جارٍ إرسال طلبك…</span></h3>
+        <dl>
+          <div><dt>الباقة</dt><dd id="cPack"></dd></div>
+          <div><dt>تفعيل وسيلة دفع</dt><dd id="cPay"></dd></div>
+          <div><dt>الاسم</dt><dd id="cName"></dd></div>
+          <div><dt>الجوال</dt><dd id="cPhone" dir="ltr"></dd></div>
+          <div><dt>اسم النشاط</dt><dd id="cBiz"></dd></div>
+          <div><dt>إجمالي الباقة</dt><dd id="cTotal"></dd></div>
+          <div><dt>المستحق الآن كاملًا (100% مقدمًا)</dt><dd id="cDue"></dd></div>
+          <div><dt>طرق الدفع</dt><dd>Apple Pay / مدى mada / Visa / Mastercard</dd></div>
+        </dl>
+        <p id="confirmNote">بعد إرسال النموذج بنجاح تنتقل مباشرة إلى صفحة الدفع الآمنة في بيلينك، ويظهر زر «ادفع الآن» هنا كبديل إن لم يتم التحويل تلقائيًا.</p>
+        <a class="btn pay-now" id="payNowBtn" href="https://payment.paylink.sa/pay/product/31974381000154123">ادفع الآن</a>
+        <button type="button" class="btn" id="copyBtn">انسخ ملخص الطلب</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:36px">
+  <div class="wrap">
+    <h2 class="sec-title">أسئلة سريعة</h2>
+    <p class="sec-sub">وإذا ما لقيت جوابك، أرسل طلبك من النموذج وسنجاوبك عند التواصل معك.</p>
+    <div class="faq">
+      <details>
+        <summary>على أي منصة بيكون متجري؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>نختار لك المنصة الأنسب لنشاطك بعد الطلب ونوجهك خطوة بخطوة، بناء على منتجاتك وقنوات بيعك وميزانيتك — ما تحتاج تقرر بنفسك ولا تشيل هم المقارنات. باقاتنا وأسعارنا ثابتة أيًا كانت المنصة، واشتراك المنصة تدفعه لها مباشرة وهو خارج قيمة باقاتنا. ودون وعود بمبيعات على أي منصة.</p>
+      </details>
+      <details>
+        <summary>كيف أدفع؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>الدفع <b>100% مقدمًا مباشرة بعد تعبئة بيانات الطلب</b>: عبّ النموذج وأرسله، فتنتقل فورًا إلى رابط دفع بيلينك آمن خاص بالباقة التي اخترتها وبمبلغها الكامل، وتدفع عبر Apple Pay أو مدى mada أو Visa أو Mastercard — ولا نجمع بيانات بطاقتك داخل هذه الصفحة. وإن لم يتم التحويل تلقائيًا، يظهر لك زر «ادفع الآن» في شاشة نجاح الإرسال. وباقة إنشاء المتجر الأساسية 50 ر.س تُدفع كاملة مقدمًا بنفس الطريقة.</p>
+      </details>
+      <details>
+        <summary>وش تشمل باقة إنشاء المتجر الأساسية (50 ر.س)؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>فتح حساب المتجر وإعداد أساسي: الاسم والأقسام والصفحات الأساسية والإعدادات العامة، مع <b>إضافة حتى 5 منتجات بصورك وبياناتك</b> فيفتح متجرك وفيه ما تبيعه من أول يوم — مقابل 50 ر.س شاملة الضريبة تُدفع 100% مقدمًا مباشرة بعد تعبئة نموذج الطلب عبر رابط دفع بيلينك آمن (Apple Pay أو مدى mada أو Visa أو Mastercard). <b>وتشمل خيار تفعيل وسيلة دفع مجانًا عند اختيارك «نعم» في نموذج الطلب</b> — دون أي رسم إضافي من عندنا، واشتراك المنصة لتفعيل الدفع منفصل يُدفع للمنصة مباشرة وهو خارج قيمة الباقة، إضافة إلى رسوم عمليات الدفع على كل طلب. ولا تشمل ضبط الشحن ولا تجربة طلب كاملة ولا صفحات وسياسات. وبشروط التزام: التسجيل من رابطنا (قد تدفع المنصة لنا عمولة دون تكلفة إضافية عليك)، إرسال بيانات نشاطك كاملة قبل بدء التنفيذ (ويُلغى الطلب إذا تأخرت أكثر من 7 أيام)، إنشاء أساسي واحد لكل تاجر، وأولوية التنفيذ للباقات الأعلى. وإذا احتجت منتجات أكثر وضبط شحن وتجربة طلب كاملة وصفحات وسياسات، رقِّ لباقة انطلاقة (حتى 10 منتجات) فأعلى — <b>والـ50 ر.س تُخصم كاملة من سعر الترقية إذا رقّيت خلال 14 يومًا من الإنشاء</b>.</p>
+      </details>
+      <details>
+        <summary>هل تفعيل وسيلة الدفع مجاني؟ ووش تكاليف المنصة الإضافية؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>نعم — تفعيل وسيلة الدفع <b>خيار مجاني من عندنا في كل الباقات</b>: الإنشاء الأساسي (50) وانطلاقة (149) ومتجر كامل جاهز (299) وإطلاق ونمو (599 ر.س)، دون أي رسم إضافي. في نموذج الطلب تختار «نعم أفعّل لي وسيلة الدفع» أو «لا بدون تفعيل»، ولا يتغير مبلغ باقتك ولا رابط دفعها أيًا كان اختيارك. والبند الموحّد لكل الفئات: اشتراك المنصة لتفعيل الدفع يُدفع للمنصة مباشرة وهو خارج قيمة باقاتنا، إضافة إلى رسوم عمليات الدفع على كل طلب. خدمتنا هي إنشاء المتجر وإضافة المنتجات وضبط الثيم والإعدادات حسب الباقة فقط.</p>
+      </details>
+      <details>
+        <summary>وش عن الشحن والتوصيل؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>نضبط لك الشحن داخل متجرك مع شركات توصيل موثوقة، وسعر الشحن يظهر لعميلك عند إتمام الطلب. تقدر تخليه على المشتري بسعر ثابت، أو مجاني فوق مبلغ تحدده، وإحنا نضبطه لك حسب هامش منتجاتك. تكلفة البوليصة عليك تقريبًا من 17 إلى 26 ريالًا للطلب داخل المملكة حسب الشركة والوزن، والدفع عند الاستلام متاح برسوم إضافية بسيطة.</p>
+      </details>
+      <details>
+        <summary>إذا رقّيت بعد الإنشاء الأساسي، هل تضيع الـ50 ر.س؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>أبدًا — الـ50 ر.س <b>عربون ترقية لا خسارة</b>: تُخصم كاملة من أي ترقية خلال 14 يومًا من الإنشاء، فتدفع الفرق فقط: انطلاقة 99 ر.س إضافية، متجر كامل جاهز 249 ر.س إضافية، وإطلاق ونمو 549 ر.س إضافية.</p>
+      </details>
+      <details>
+        <summary>هل تحتاجون كلمة مرور حسابي؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>أبدًا. نشتغل بصلاحيات وصول تمنحها أنت من حسابك وتقدر تلغيها في أي وقت. المتجر باسمك وحسابك من أول يوم.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">متجر كامل جاهز</span>
+    <p>خدمة من شركة إتش كي هورايزن HK Horizon — إنشاء متجر إلكتروني وتجهيزه للتجار الصغار. جميع الأسعار شاملة ضريبة القيمة المضافة، وتصدر بها فاتورة ضريبية من الشركة.</p>
+  </div>
+</footer>
+
+
+
+<button type="button" class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel">
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+  اسألنا
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="مساعد خدمة العملاء الآلي">
+  <div class="chat-head">
+    <span class="avatar" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+    </span>
+    <span>
+      <b>مساعد الخدمة<span class="bot-tag">مساعد آلي</span></b>
+      <small>يجاوبك فورًا عن الباقات والأسعار</small>
+    </span>
+    <button type="button" class="chat-close" id="chatClose" aria-label="إغلاق المحادثة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-quick" id="chatQuick" aria-label="أسئلة سريعة">
+    <button type="button" data-q="كم الأسعار؟">كم الأسعار؟</button>
+    <button type="button" data-q="وش الفرق بين الباقات؟">وش الفرق بين الباقات؟</button>
+    <button type="button" data-q="كم مدة التنفيذ؟">كم مدة التنفيذ؟</button>
+    <button type="button" data-q="كيف الدفع؟">كيف الدفع؟</button>
+    <button type="button" data-q="وش تحتاجون مني؟">وش تحتاجون مني؟</button>
+    <button type="button" data-q="على أي منصة بيكون متجري؟">على أي منصة؟</button>
+    <button type="button" data-q="هل اشتراك المنصة عليّ؟">هل اشتراك المنصة عليّ؟</button>
+    <button type="button" data-q="وش تشمل باقة إنشاء المتجر الأساسية؟">وش تشمل باقة الـ50؟</button>
+    <button type="button" data-q="هل تفعيل وسيلة الدفع مجاني في كل الباقات؟">هل التفعيل مجاني؟</button>
+    <button type="button" data-q="وش عن الشحن والتوصيل؟">الشحن والتوصيل؟</button>
+  </div>
+  <button type="button" class="btn btn-primary chat-order" id="chatOrder">ابدأ طلبك — متجر كامل جاهز 299 ر.س</button>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" autocomplete="off" placeholder="اكتب سؤالك هنا…" aria-label="اكتب سؤالك">
+    <button type="submit" class="chat-send">إرسال</button>
+  </form>
+</div>
+
+<script>
+(function(){
+  var PACKS = {
+    basic:  {name:"إنشاء المتجر الأساسي", price:50,  payUrl:"https://payment.paylink.sa/pay/product/31974351000154123"},
+    launch: {name:"انطلاقة",          price:149, payUrl:"https://payment.paylink.sa/pay/product/31974361000154123"},
+    full:   {name:"متجر كامل جاهز",   price:299, payUrl:"https://payment.paylink.sa/pay/product/31974381000154123"},
+    growth: {name:"إطلاق ونمو",       price:599, payUrl:"https://payment.paylink.sa/pay/product/31974391000154123"}
+  };
+  var PLATFORM_CLAUSE = "تفعيل وسيلة الدفع خيار مجاني من عندنا في كل الباقات (50 و149 و299 و599 ر.س) دون أي رسم إضافي — تختار «نعم أفعّل لي وسيلة الدفع» أو «لا بدون تفعيل» في نموذج الطلب ولا يتغير مبلغ باقتك ولا رابط دفعها. اشتراك المنصة لتفعيل الدفع يُدفع للمنصة مباشرة وهو خارج قيمة باقاتنا، إضافة إلى رسوم عمليات الدفع على كل طلب. خدمتنا هي إنشاء المتجر وإضافة المنتجات وضبط الثيم والإعدادات حسب الباقة فقط.";
+  var PAY_YES_NOTE = "تفعيلنا مجاني، واشتراك المنصة لتفعيل الدفع يبدأ من 99 ريالًا شهريًا حسب المنصة الأنسب لنشاطك، يُدفع للمنصة نفسها مباشرة وليس لنا، إضافة إلى رسوم عمليات الدفع على كل طلب.";
+  var sending = false;
+  var payTimer = null;
+  function fmt(n){ return (n % 1 === 0 ? n.toString() : n.toFixed(1)) + " ر.س"; }
+  function $(id){ return document.getElementById(id); }
+  function selected(){
+    var r = document.querySelector('input[name="pack"]:checked');
+    return r ? r.value : "full";
+  }
+  function selectedPay(){
+    var r = document.querySelector('input[name="payActivate"]:checked');
+    return r ? r.value : "yes";
+  }
+  function payLabel(){
+    return selectedPay() === "yes" ? "نعم، أفعّل لي وسيلة الدفع (مجانًا، دون أي رسم إضافي)" : "لا، بدون تفعيل";
+  }
+  function update(){
+    var p = PACKS[selected()];
+    $("sumPack").textContent = p.name;
+    $("sumPay").textContent = payLabel();
+    $("payYesNote").hidden = selectedPay() !== "yes";
+    $("sumDue").textContent = fmt(p.price);
+    $("payNote").textContent = "المستحق الآن كاملًا " + fmt(p.price) + " (100% مقدمًا، شاملة الضريبة) — تفعيل وسيلة دفع: " + payLabel() + ". " +
+      (selectedPay() === "yes" ? PAY_YES_NOTE + " " : "") + PLATFORM_CLAUSE +
+      (selected() === "basic" ? " وتُخصم الـ50 كاملة من أي ترقية لباقة 149 أو 299 أو 599 ر.س خلال 14 يومًا من الإنشاء." : "") +
+      " بعد إرسال النموذج تنتقل مباشرة إلى رابط دفع بيلينك آمن لإتمام الدفع عبر Apple Pay أو مدى mada أو Visa أو Mastercard، ولا نجمع بيانات بطاقتك داخل هذه الصفحة.";
+    if(!sending) $("submitText").textContent = "إرسال الطلب والدفع الآن";
+  }
+  function pickPack(key){
+    var r = document.querySelector('input[name="pack"][value="' + key + '"]');
+    if(r){ r.checked = true; update(); }
+  }
+  document.querySelectorAll('input[name="pack"]').forEach(function(r){
+    r.addEventListener("change", update);
+  });
+  document.querySelectorAll('input[name="payActivate"]').forEach(function(r){
+    r.addEventListener("change", update);
+  });
+  document.querySelectorAll("[data-pick]").forEach(function(a){
+    a.addEventListener("click", function(){ pickPack(a.getAttribute("data-pick")); });
+  });
+  var agree = $("agree");
+  agree.addEventListener("change", function(){
+    $("agreeLabel").classList.toggle("checked", agree.checked);
+    if(agree.checked) $("termsBox").classList.remove("invalid");
+  });
+  ["name","phone","biz"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      $(id).closest(".field").classList.remove("invalid");
+    });
+  });
+
+  $("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(sending) return;
+    var name = $("name").value.trim();
+    var phone = $("phone").value.trim();
+    var biz = $("biz").value.trim();
+    var ok = true, firstBad = null;
+    function check(id, valid){
+      var f = $(id).closest(".field");
+      f.classList.toggle("invalid", !valid);
+      if(!valid){ ok = false; if(!firstBad) firstBad = $(id); }
+    }
+    check("name", name.length >= 2);
+    check("phone", phone.replace(/[\s\-()]/g,"").replace(/^\+/,"").length >= 9 && /^[0-9+\s\-()]+$/.test(phone));
+    check("biz", biz.length >= 2);
+    if(!agree.checked){
+      ok = false;
+      $("termsBox").classList.add("invalid");
+      if(!firstBad) firstBad = agree;
+    }
+    if(!ok){
+      firstBad.focus({preventScroll:false});
+      firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    var p = PACKS[selected()];
+    var payChoice = selectedPay();
+    var payChoiceLabel = payLabel();
+    $("cPack").textContent = p.name + " — شاملة ضريبة القيمة المضافة" + (selected() === "basic" ? " — حتى 5 منتجات" : "");
+    $("cPay").textContent = payChoiceLabel;
+    $("cName").textContent = name;
+    $("cPhone").textContent = phone;
+    $("cBiz").textContent = biz;
+    $("cTotal").textContent = fmt(p.price);
+    $("cDue").textContent = fmt(p.price);
+    var successNote = "وصلنا طلبك بنجاح. جارٍ تحويلك الآن إلى صفحة الدفع الآمنة في بيلينك لإتمام دفع " + fmt(p.price) + " كاملة (100% مقدمًا، شاملة الضريبة) عبر Apple Pay أو مدى mada أو Visa أو Mastercard. إن لم يتم التحويل تلقائيًا، اضغط زر «ادفع الآن» تحت." +
+      " تفعيل وسيلة دفع: " + payChoiceLabel + ". " + (payChoice === "yes" ? PAY_YES_NOTE + " " : "") + PLATFORM_CLAUSE +
+      (selected() === "basic" ? " والـ50 ر.س تُخصم كاملة من أي ترقية لباقة 149 أو 299 أو 599 ر.س خلال 14 يومًا من الإنشاء." : "") +
+      " ويمكنك الاحتفاظ بملخص طلبك:";
+    var lines = [
+      "طلب إنشاء متجر إلكتروني — شركة إتش كي هورايزن",
+      "الباقة: " + p.name + " — " + fmt(p.price) + " شاملة ضريبة القيمة المضافة" + (selected() === "basic" ? " (إعداد أساسي + حتى 5 منتجات)" : ""),
+      "تفعيل وسيلة دفع: " + payChoiceLabel,
+      ...(payChoice === "yes" ? ["ملاحظة اشتراك المنصة: " + PAY_YES_NOTE] : []),
+      "البند الموحّد: " + PLATFORM_CLAUSE,
+      "المستحق الآن كاملًا (100% مقدمًا): " + fmt(p.price),
+      "طرق الدفع: Apple Pay / مدى mada / Visa / Mastercard — عبر رابط دفع بيلينك آمن مباشرة بعد إرسال الطلب",
+      "رابط الدفع: " + p.payUrl,
+      ...(selected() === "basic" ? ["الـ50 ر.س تُخصم كاملة من أي ترقية لباقة 149 أو 299 أو 599 ر.س خلال 14 يومًا من الإنشاء (عربون ترقية)"] : []),
+      "الاسم: " + name,
+      "الجوال: " + phone,
+      "اسم النشاط: " + biz,
+      "أوافق على الشروط: اشتراك المنصة والدومين على حسابي، المتجر باسمي، لا وعود مبيعات" +
+        "، وتفعيل وسيلة الدفع خيار مجاني في كل الباقات واختياري: " + payChoiceLabel +
+        (selected() === "basic" ? "، وباقة إنشاء المتجر الأساسية (50 ر.س) تشمل حتى 5 منتجات، وبشروط التزام: التسجيل من رابطكم (وقد تدفع المنصة لكم عمولة دون تكلفة إضافية عليّ)، إرسال بيانات نشاطي كاملة قبل بدء التنفيذ (ويُلغى الطلب إذا تأخرت أكثر من 7 أيام)، إنشاء أساسي واحد لكل تاجر، وأولوية التنفيذ للباقات الأعلى." : ".")
+    ];
+    $("copyBtn").setAttribute("data-summary", lines.join(String.fromCharCode(10)));
+    $("copyBtn").textContent = "انسخ ملخص الطلب";
+    var packKey = selected();
+    var payUrl = p.payUrl;
+    var box = $("confirmBox");
+    box.classList.add("show");
+    box.classList.remove("error");
+    box.classList.add("sending");
+    var payBtn = $("payNowBtn");
+    payBtn.classList.remove("show");
+    if(payTimer){ clearTimeout(payTimer); payTimer = null; }
+    $("confirmTitle").textContent = "جارٍ إرسال طلبك…";
+    $("confirmNote").textContent = "لحظة واحدة، نرسل طلبك الآن إلى شركة إتش كي هورايزن…";
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+
+    sending = true;
+    var submitBtn = $("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.setAttribute("aria-busy", "true");
+    $("submitText").textContent = "جارٍ إرسال الطلب…";
+
+    var payload = {
+      "_subject": "طلب جديد — إنشاء متجر إلكتروني",
+      "اسم العميل": name,
+      "رقم الجوال": phone,
+      "اسم النشاط": biz,
+      "الباقة المختارة": p.name + " — " + fmt(p.price) + " شاملة ضريبة القيمة المضافة" +
+        (packKey === "basic" ? " (إعداد أساسي + حتى 5 منتجات)" : ""),
+      "تفعيل وسيلة دفع": payChoiceLabel,
+      "المبلغ المستحق الآن": fmt(p.price) + " كاملة (100% مقدمًا، شاملة الضريبة)",
+      "رابط دفع بيلينك": payUrl,
+      "حالة الدفع": "يُحوَّل العميل مباشرة بعد إرسال النموذج إلى رابط دفع بيلينك الخاص بالباقة لإتمام الدفع",
+      "موافقة الشروط": "نعم — وافق العميل على الشروط المعروضة في نموذج الطلب",
+      "نص الطلب الكامل": lines.join(String.fromCharCode(10))
+    };
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 20000) : null;
+    function finish(ok){
+      if(timer) clearTimeout(timer);
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
+      box.classList.remove("sending");
+      if(ok){
+        box.classList.remove("error");
+        $("confirmTitle").textContent = packKey === "basic" ? "تم إرسال طلب الإنشاء الأساسي بنجاح — أكمل الدفع الآن" : "تم إرسال طلبك بنجاح — أكمل الدفع الآن";
+        $("confirmNote").textContent = successNote;
+        $("submitText").textContent = "إرسال طلب آخر";
+        payBtn.href = payUrl;
+        payBtn.textContent = "ادفع الآن — " + fmt(p.price);
+        payBtn.classList.add("show");
+        payTimer = setTimeout(function(){ window.location.assign(payUrl); }, 1800);
+      } else {
+        box.classList.add("error");
+        payBtn.classList.remove("show");
+        $("confirmTitle").textContent = "لم يتم إرسال طلبك";
+        $("confirmNote").textContent = "حدث خطأ أثناء الإرسال ولم يصلنا طلبك بعد. تحقق من اتصالك ثم اضغط «إعادة إرسال الطلب»، أو انسخ ملخص الطلب بالزر تحت واحتفظ به:";
+        $("submitText").textContent = "إعادة إرسال الطلب";
+      }
+      box.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    if(!window.fetch){ finish(false); return; }
+    fetch("https://formspree.io/f/xrpkjgrg", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        finish(res.ok && data.ok !== false && !data.errors);
+      });
+    }).catch(function(){ finish(false); });
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = $("copyBtn").getAttribute("data-summary") || "";
+    function done(){ $("copyBtn").textContent = "تم النسخ ✓"; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  /* ===== Chat assistant (rule-based, no external API) ===== */
+  var suggested = "full";
+  var fab = $("chatFab"), panel = $("chatPanel"), msgs = $("chatMsgs"),
+      input = $("chatInput"), orderBtn = $("chatOrder");
+
+  function setSuggested(key){
+    if(!PACKS[key]) return;
+    suggested = key;
+    orderBtn.textContent = "ابدأ طلبك — " + PACKS[key].name + " " + fmt(PACKS[key].price);
+  }
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  function norm(t){
+    return t.toLowerCase()
+      .replace(/[ً-ٰٟ]/g, "")
+      .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+      .replace(/[٠-٩]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩".indexOf(c); });
+  }
+  function has(t, words){
+    for(var i = 0; i < words.length; i++){ if(t.indexOf(words[i]) !== -1) return true; }
+    return false;
+  }
+  var BASIC_TERMS = "شروط الالتزام لباقة إنشاء المتجر الأساسية: التسجيل من رابطنا (قد تدفع المنصة لنا عمولة دون تكلفة إضافية عليك)، إرسال بيانات نشاطك كاملة قبل بدء التنفيذ (ويُلغى الطلب إذا تأخرت أكثر من 7 أيام)، إنشاء أساسي واحد لكل تاجر، أولوية التنفيذ للباقات الأعلى، وتشمل إضافة حتى 5 منتجات بصورك وبياناتك، وخيار تفعيل وسيلة دفع مجانًا عند اختيارك «نعم» في نموذج الطلب.";
+  var PLATFORM_FEES = PLATFORM_CLAUSE;
+  var PLATFORM_ANSWER = "نختار لك المنصة الأنسب لنشاطك بعد الطلب ونوجهك خطوة بخطوة، بناء على منتجاتك وقنوات بيعك وميزانيتك — ما تحتاج تقرر بنفسك ولا تشيل هم المقارنات.\n" +
+    "باقاتنا وأسعارنا ثابتة أيًا كانت المنصة: إنشاء المتجر الأساسي 50، انطلاقة 149، متجر كامل جاهز 299، إطلاق ونمو 599 ر.س شاملة الضريبة.\n" + PLATFORM_CLAUSE + "\nودون وعود بمبيعات على أي منصة.";
+  var UPGRADE_CREDIT = "والـ50 ر.س عربون ترقية لا خسارة: تُخصم كاملة من أي ترقية لباقة انطلاقة (149) أو متجر كامل جاهز (299) أو إطلاق ونمو (599) خلال 14 يومًا من الإنشاء، فتدفع الفرق فقط.";
+  var PRICES = "أسعارنا (عرض إطلاق لأول 10 عملاء):\n" +
+    "• إنشاء المتجر الأساسي: 50 ر.س — إعداد أساسي + حتى 5 منتجات بصورك وبياناتك، وتُخصم كاملة من أي ترقية خلال 14 يومًا\n" +
+    "• انطلاقة: 149 ر.س — حتى 10 منتجات + ضبط شحن وتجربة طلب وصفحات وسياسات\n" +
+    "• متجر كامل جاهز: 299 ر.س — حتى 30 منتجًا (الباقة الرئيسية)\n" +
+    "• إطلاق ونمو: 599 ر.س — حتى 60 منتجًا\n" +
+    "وتفعيل وسيلة الدفع خيار مجاني من عندنا في كل الباقات الأربع دون أي رسم إضافي، تختار نعم أو لا في نموذج الطلب.\n" +
+    "كل الأسعار شاملة ضريبة القيمة المضافة، وتصدر بها فاتورة ضريبية من شركة إتش كي هورايزن.\n" +
+    "الدفع 100% مقدمًا مباشرة بعد تعبئة نموذج الطلب عبر رابط دفع بيلينك آمن (Apple Pay أو مدى mada أو Visa أو Mastercard).\n" + PLATFORM_FEES + "\n" + BASIC_TERMS;
+  var DIFF = "الفرق باختصار:\n" +
+    "• إنشاء المتجر الأساسي (50 ر.س): نفتح المتجر ونضبط الأساسيات ونضيف حتى 5 منتجات بصورك وبياناتك، مع خيار تفعيل وسيلة دفع مجانًا عند اختيارك «نعم» — وبدون ضبط شحن ولا تجربة طلب كاملة ولا صفحات وسياسات. وبشروط التزام (التسجيل من رابطنا، بيانات كاملة قبل التنفيذ، واحد لكل تاجر، وأولوية التنفيذ للباقات الأعلى). والـ50 تُخصم كاملة من أي ترقية خلال 14 يومًا.\n" +
+    "• انطلاقة (149 ر.س): حتى 10 منتجات + ضبط الشحن + تجربة طلب كاملة + صفحات وسياسات.\n" +
+    "• متجر كامل جاهز (299 ر.س): كل انطلاقة + حتى 30 منتجًا + 3 بنرات + كوبون أول طلب + تدريب 45 دقيقة.\n" +
+    "• إطلاق ونمو (599 ر.س): كل متجر كامل جاهز + حتى 60 منتجًا + ربط بكسلات التسويق + دعم 30 يومًا.\n" +
+    PLATFORM_FEES + "\nوإذا سألت عن المنصة: نختار لك الأنسب لنشاطك بعد الطلب ونوجهك. كم عدد منتجاتك تقريبًا؟ أرشح لك الأنسب.";
+  var PAY = "الدفع 100% مقدمًا، ويتم مباشرة بعد تعبئة نموذج الطلب وإرساله: تنتقل فورًا إلى رابط دفع بيلينك آمن خاص بالباقة التي اخترتها وبمبلغها الكامل، وتدفع عبر Apple Pay أو مدى mada أو Visa أو Mastercard — ولا نجمع بيانات بطاقتك داخل الصفحة. وإن لم يتم التحويل تلقائيًا، يظهر لك زر «ادفع الآن» في شاشة نجاح الإرسال.\n" +
+    "مثال باقة متجر كامل جاهز: 299 ر.س شاملة الضريبة تُدفع كاملة مباشرة بعد تعبئة النموذج.\n" +
+    "وباقة إنشاء المتجر الأساسية 50 ر.س تُدفع كاملة مقدمًا بنفس الطريقة مباشرة بعد تعبئة النموذج، وتُخصم كاملة من أي ترقية خلال 14 يومًا من الإنشاء.\n" + PLATFORM_FEES;
+  var DURATION = "مدة التنفيذ تبدأ من استلام محتواك كاملًا (الصور والبيانات):\n" +
+    "• انطلاقة: 5 أيام عمل\n" +
+    "• متجر كامل جاهز: 7–10 أيام عمل\n" +
+    "• إطلاق ونمو: 10–14 يوم عمل\n" +
+    "وباقة إنشاء المتجر الأساسية نبدأها بعد مراجعة طلبك واستلام بيانات نشاطك كاملة، مع أولوية التنفيذ للباقات الأعلى — ويُلغى الطلب إذا تأخرت في إرسال بياناتك أكثر من 7 أيام.";
+  var NEEDS = "نحتاج منك:\n" +
+    "• اسم النشاط وشعارك إن وجد\n" +
+    "• صور منتجاتك وأسماؤها وأسعارها\n" +
+    "• بيانات التواصل الخاصة بمتجرك\n" +
+    "ونشتغل بصلاحيات وصول تمنحها أنت من حسابك — ما نحتاج كلمة مرورك أبدًا، والمتجر باسمك وحسابك من أول يوم.";
+  var PLATFORM_COST = "نعم، اشتراك المنصة والدومين على التاجر ويدفعهما مباشرة للمنصة، ولا تشملهما أسعار باقاتنا — أسعارنا مقابل خدمة التجهيز فقط.\n" +
+    PLATFORM_FEES + "\nوالمتجر باسمك وحسابك من أول يوم، تقدر تكمل مع أي جهة ثانية متى ما حبيت.";
+  var SHIPPING_ANSWER = "نضبط لك الشحن داخل متجرك مع شركات توصيل موثوقة، وسعر الشحن يظهر لعميلك عند إتمام الطلب. تقدر تخليه على المشتري بسعر ثابت، أو مجاني فوق مبلغ تحدده، وإحنا نضبطه لك حسب هامش منتجاتك. تكلفة البوليصة عليك تقريبًا من 17 إلى 26 ريالًا للطلب داخل المملكة حسب الشركة والوزن، والدفع عند الاستلام متاح برسوم إضافية بسيطة.";
+
+  function answerFor(raw){
+    var t = norm(raw);
+    var num = t.match(/\d+/);
+    var count = num ? parseInt(num[0], 10) : null;
+
+    if(has(t, ["سلام", "مرحبا", "هلا", "اهلا", "صباح", "مساء"])){
+      return {text:"أهلًا بك! أنا مساعد آلي أجاوبك عن باقات إنشاء متجرك الإلكتروني وأسعارها. اسألني عن الأسعار أو الفرق بين الباقات أو المنصة، أو اضغط أحد الأسئلة السريعة تحت."};
+    }
+    if(has(t, ["منصه", "اي منصه", "ايهما", "انسب"]) || /\u0632\u062f|\u0633\u0644\u0647/.test(t)){
+      return {text:PLATFORM_ANSWER};
+    }
+    if(has(t, ["شحن", "توصيل", "بوليصه", "عند الاستلام", "الدفع عند"])){
+      return {text:SHIPPING_ANSWER};
+    }
+    if(has(t, ["وسيله دفع", "وسائل الدفع", "اضافه وسيله", "تفعيل الدفع", "تفعيل وسيله", "بوابه دفع", "رسوم الدفع", "رسوم العمليات", "رسوم عمليات"])){
+      return {text:"نعم، تفعيل وسيلة الدفع خيار مجاني من عندنا في كل الباقات: الإنشاء الأساسي (50) وانطلاقة (149) ومتجر كامل جاهز (299) وإطلاق ونمو (599 ر.س)، دون أي رسم إضافي.\nفي نموذج الطلب تختار «نعم أفعّل لي وسيلة الدفع» أو «لا بدون تفعيل»، ولا يتغير مبلغ باقتك ولا رابط دفعها أيًا كان اختيارك.\n" + PLATFORM_FEES};
+    }
+    if(has(t, ["ترقيه", "ارقي", "خصم", "تخصم", "عربون"])){
+      return {pack:"basic", text:"نعم، الـ50 ر.س ما تضيع عليك. " + UPGRADE_CREDIT + "\nيعني تدفع إضافيًا فقط: انطلاقة 99 ر.س، متجر كامل جاهز 249 ر.س، إطلاق ونمو 549 ر.س."};
+    }
+    if(has(t, ["مجاني", "مجانا", "صفر", "بدون دفع", "الاساسي", "اساسيه"])){
+      return {pack:"basic", text:"باقة إنشاء المتجر الأساسي بـ50 ر.س شاملة الضريبة، تُدفع 100% مقدمًا مباشرة بعد تعبئة نموذج الطلب عبر رابط دفع بيلينك آمن (Apple Pay أو مدى mada أو Visa أو Mastercard): نفتح حساب المتجر وإعداد أساسي — الاسم والأقسام والصفحات الأساسية والإعدادات العامة، مع إضافة حتى 5 منتجات بصورك وبياناتك فيفتح متجرك وفيه ما تبيعه من أول يوم، مع خيار تفعيل وسيلة دفع مجانًا عند اختيارك «نعم» في نموذج الطلب. وبدون ضبط شحن ولا تجربة طلب كاملة ولا صفحات وسياسات.\n" +
+        UPGRADE_CREDIT + "\nالمهم: " + BASIC_TERMS + "\nوإذا احتجت منتجات أكثر وضبط شحن وتجربة طلب كاملة وصفحات وسياسات، رقِّ لباقة انطلاقة (حتى 10 منتجات) فأعلى.\n" + PLATFORM_FEES};
+    }
+    if(has(t, ["مده", "مدة", "وقت", "يوم", "ايام", "تسليم", "تنفيذ", "متى يخلص", "كم ياخذ"])){
+      return {text:DURATION};
+    }
+    if(has(t, ["دفع", "بطاقه", "ادفع", "apple", "visa", "mada", "فيزا", "مدى", "ابل باي"])){
+      return {text:PAY};
+    }
+    if(has(t, ["ضريبه", "فاتوره", "شامل"])){
+      return {text:"نعم، كل أسعارنا (50 و149 و299 و599 ر.س) شاملة ضريبة القيمة المضافة 15% — ما يضاف عليها شيء عند الدفع، وتصدر بها فاتورة ضريبية من شركة إتش كي هورايزن."};
+    }
+    if(has(t, ["دومين", "اشتراك", "نطاق"])){
+      return {text:PLATFORM_COST};
+    }
+    if(has(t, ["منتج", "منتجات"]) && count !== null){
+      if(count === 0) return {pack:"basic", text:"إذا ما عندك منتجات بعد، ابدأ بباقة إنشاء المتجر الأساسي (50 ر.س شاملة الضريبة) — نفتح متجرك ونضبط الأساسيات، وتفعيل وسيلة الدفع خيار مجاني فيها كما في كل الباقات، وترقّي متى ما جهزت منتجاتك.\n" + UPGRADE_CREDIT + "\n" + BASIC_TERMS};
+      if(count <= 5) return {pack:"basic", text:"عندك " + count + " منتجات تقريبًا، فباقة إنشاء المتجر الأساسي (50 ر.س شاملة الضريبة) تكفيك للبداية: إعداد أساسي + إضافة حتى 5 منتجات بصورك وبياناتك، فيفتح متجرك وفيه ما تبيعه من أول يوم، وتفعيل وسيلة الدفع خيار مجاني فيها كما في كل الباقات — اختر «نعم» في نموذج الطلب.\n" + UPGRADE_CREDIT + "\n" + PLATFORM_FEES};
+      if(count <= 10) return {pack:"launch", text:"عندك " + count + " منتجات تقريبًا، فباقة انطلاقة (149 ر.س شاملة الضريبة) هي المناسبة: حتى 10 منتجات + ضبط الشحن + تجربة طلب كاملة + صفحات وسياسات. الدفع كاملًا مقدمًا 149 ر.س.\n" + PLATFORM_FEES};
+      if(count <= 30) return {pack:"full", text:"عندك " + count + " منتجًا تقريبًا، فباقتك المناسبة هي متجر كامل جاهز (299 ر.س شاملة الضريبة): حتى 30 منتجًا + 3 بنرات + تدريب 45 دقيقة. الدفع كاملًا مقدمًا 299 ر.س."};
+      if(count <= 60) return {pack:"growth", text:"عندك " + count + " منتجًا تقريبًا، فباقة إطلاق ونمو (599 ر.س شاملة الضريبة) هي المناسبة: حتى 60 منتجًا + ربط بكسلات التسويق + دعم 30 يومًا. الدفع كاملًا مقدمًا 599 ر.س."};
+      return {pack:"growth", text:"منتجاتك أكثر من 60، فابدأ بباقة إطلاق ونمو (599 ر.س شاملة الضريبة، حتى 60 منتجًا) واذكر عدد منتجاتك الكلي عند التواصل معك بعد مراجعة طلبك ونرتب الباقي معك."};
+    }
+    if(has(t, ["انطلاقه"]) && !has(t, ["نمو"])){
+      return {pack:"launch", text:"باقة انطلاقة 149 ر.س شاملة الضريبة: كل ما في الأساسي، حتى 10 منتجات بصورك وبياناتك، وضبط الشحن، وتجربة طلب كاملة، وصفحات وسياسات المتجر. التسليم 5 أيام عمل، والدفع كاملًا مقدمًا عبر Apple Pay أو مدى mada أو Visa أو Mastercard.\n" + PLATFORM_FEES};
+    }
+    if(has(t, ["كامل جاهز", "الرئيسيه"])){
+      return {pack:"full", text:"متجر كامل جاهز هي باقتنا الرئيسية: 299 ر.س شاملة الضريبة (بدل 699 في عرض الإطلاق). كل ما في انطلاقة، حتى 30 منتجًا، 3 بنرات، كوبون أول طلب، تدريب 45 دقيقة على إدارة متجرك، وتسليم 7–10 أيام عمل. الدفع كاملًا مقدمًا (100%) عبر Apple Pay أو مدى mada أو Visa أو Mastercard.\n" + PLATFORM_FEES};
+    }
+    if(has(t, ["نمو", "بكسل", "اعلان", "تسويق"])){
+      return {pack:"growth", text:"باقة إطلاق ونمو 599 ر.س شاملة الضريبة: كل ما في متجر كامل جاهز + حتى 60 منتجًا + ربط بكسلات Meta وTikTok وGoogle + دعم 30 يومًا. التسليم 10–14 يوم عمل، والدفع كاملًا مقدمًا عبر Apple Pay أو مدى mada أو Visa أو Mastercard.\n" + PLATFORM_FEES};
+    }
+    if(has(t, ["فرق", "باقه", "باقات", "انواع", "خيارات"])){
+      return {text:DIFF};
+    }
+    if(has(t, ["سعر", "اسعار", "كم", "تكلفه", "ثمن"])){
+      return {text:PRICES};
+    }
+    if(has(t, ["تحتاجون", "المطلوب", "اجهز", "صور", "شعار", "بيانات"])){
+      return {text:NEEDS};
+    }
+    if(has(t, ["كلمه مرور", "كلمة مرور", "صلاحيات", "حسابي", "ملكي", "باسمي"])){
+      return {text:"ما نحتاج كلمة مرورك أبدًا. نشتغل بصلاحيات وصول تمنحها أنت من حسابك وتقدر تلغيها في أي وقت بعد التسليم. والمتجر باسمك وحسابك من أول يوم."};
+    }
+    if(has(t, ["مبيعات", "ضمان", "ربح", "ارباح", "زباين", "عملاء"])){
+      return {text:"ما نوعد بمبيعات — لا أحد يقدر يضمنها. اللي نضمنه: متجر مجهز بشكل صحيح حسب باقتك؛ ونفعّل لك وسيلة الدفع مجانًا إذا اخترت «نعم» في أي باقة، وفي باقة انطلاقة فأعلى نضبط الشحن ونجرّب طلبًا كاملًا قبل التسليم. والباقي على منتجك وتسويقك."};
+    }
+    if(has(t, ["طلب", "اطلب", "ابدا", "اشترك", "سجل"])){
+      return {text:"تمام! اضغط زر «ابدأ طلبك» تحت المحادثة وينقلك لنموذج الطلب المختصر: الاسم والجوال واسم النشاط وموافقة الشروط، ثم اضغط «إرسال الطلب والدفع الآن» فيصلنا طلبك مباشرة وتنتقل فورًا إلى رابط دفع بيلينك آمن خاص بباقتك لإتمام الدفع (Apple Pay أو مدى mada أو Visa أو Mastercard)، ويظهر لك زر «ادفع الآن» في شاشة النجاح إن لم يتم التحويل تلقائيًا."};
+    }
+    if(has(t, ["منتج", "منتجات"])){
+      return {text:"عدد المنتجات يحدد باقتك: إنشاء المتجر الأساسي (50 ر.س) حتى 5 منتجات، انطلاقة حتى 10، متجر كامل جاهز حتى 30، وإطلاق ونمو حتى 60 منتجًا — وتفعيل وسيلة الدفع خيار مجاني في كل الباقات. كم عدد منتجاتك تقريبًا؟"};
+    }
+    return {text:"عذرًا، ما فهمت سؤالك تمامًا. أنا مساعد آلي أجاوب عن الأسعار والباقات ومدة التنفيذ والدفع والمنصة واشتراكها.\n" +
+      "جرّب أحد الأسئلة السريعة تحت، أو اضغط «ابدأ طلبك» وعبّ نموذج الطلب وسنتواصل معك بعد مراجعته."};
+  }
+
+  var greeted = false;
+  function openChat(){
+    panel.classList.add("open");
+    fab.setAttribute("aria-expanded", "true");
+    if(!greeted){
+      greeted = true;
+      addMsg("أهلًا بك في متجر كامل جاهز! أنا مساعد آلي من شركة إتش كي هورايزن، أجاوبك فورًا عن باقات إنشاء متجرك الإلكتروني.\nاسألني أو اضغط أحد الأسئلة السريعة:", "bot");
+    }
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+  function closeChat(){
+    panel.classList.remove("open");
+    fab.setAttribute("aria-expanded", "false");
+    fab.focus();
+  }
+  fab.addEventListener("click", function(){
+    if(panel.classList.contains("open")){ closeChat(); } else { openChat(); }
+  });
+  $("chatClose").addEventListener("click", closeChat);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && panel.classList.contains("open")) closeChat();
+  });
+  function ask(q){
+    addMsg(q, "user");
+    var a = answerFor(q);
+    if(a.pack) setSuggested(a.pack);
+    setTimeout(function(){ addMsg(a.text, "bot"); }, 320);
+  }
+  document.querySelectorAll("#chatQuick button").forEach(function(b){
+    b.addEventListener("click", function(){ ask(b.getAttribute("data-q")); });
+  });
+  $("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = input.value.trim();
+    if(!q) return;
+    input.value = "";
+    ask(q);
+  });
+  orderBtn.addEventListener("click", function(){
+    pickPack(suggested);
+    panel.classList.remove("open");
+    fab.setAttribute("aria-expanded", "false");
+    $("order").scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){ $("name").focus({preventScroll:true}); }, 650);
+  });
+
+  setSuggested("full");
+  update();
+})();
+</script>
+</body>
+</html>
