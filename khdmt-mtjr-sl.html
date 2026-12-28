@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>متجرك الإلكتروني جاهز للبيع</title>
+<meta name="description" content="نجهّز متجرك الإلكتروني بالكامل ونختار لك المنصة الأنسب بعد الطلب. باقات 50 و149 و299 و599 ر.س شاملة الضريبة، والدفع 100% مقدمًا عبر رابط دفع آمن. خدمة من شركة إتش كي هورايزن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fc; --surface:#fff; --surface2:#ececf7;
+  --ink:#17143a; --muted:#5b5e7d; --line:#dddaf0;
+  --violet:#6d28d9; --mint:#00c9a7; --mint-soft:#ece9ff;
+  --amber:#f5a300; --danger:#b3261e;
+  --grad:linear-gradient(120deg,#7c3aed,#4338ca 55%,#2563eb);
+  --shadow:0 14px 36px rgba(49,32,120,.14); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0c22; --surface:#151737; --surface2:#1b1e42;
+    --ink:#f0efff; --muted:#b3b5d6; --line:#2c2f5e;
+    --violet:#a78bfa; --mint:#2ee6c8; --mint-soft:#26205c;
+    --shadow:0 14px 36px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:17px;line-height:1.65;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3{font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;line-height:1.3;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{padding:36px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;
+  padding:12px 22px;border-radius:15px;border:0;cursor:pointer;text-decoration:none;
+  font-family:inherit;font-size:17px;font-weight:700;width:100%}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 26px rgba(109,40,217,.35)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-primary:disabled{opacity:.65;cursor:wait}
+
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{font-family:"Tajawal",sans-serif;font-weight:900;font-size:19px;text-decoration:none;color:var(--ink);
+  display:flex;align-items:center;gap:10px}
+.brand .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#00c9a7);color:#fff;display:grid;place-items:center;flex:none}
+.brand small{display:block;font-family:"IBM Plex Sans Arabic";font-weight:500;font-size:12px;color:var(--muted);line-height:1.2}
+.nav-cta{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;white-space:nowrap;flex:none;border-radius:13px;background:var(--grad);color:#fff;font-weight:800;text-decoration:none}
+
+.hero{background:radial-gradient(760px 380px at 88% -12%,rgba(0,201,167,.4),transparent 62%),
+  linear-gradient(135deg,#0d0b2e,#241259 46%,#4c1d95 76%,#065f5b);color:#f2f0ff;padding:40px 0 36px;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:900;margin:0 0 10px}
+.hero h1 .hl{background:linear-gradient(92deg,#5eead4,#a78bfa 55%,#ffc94d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;color:#d9d6f7;font-size:clamp(16.5px,2.4vw,19px);max-width:620px}
+
+.sec-title{text-align:center;font-size:clamp(25px,4.5vw,32px);font-weight:900;margin-bottom:24px}
+.sec-title::after{content:"";display:block;width:64px;height:5px;border-radius:99px;margin:12px auto 0;
+  background:linear-gradient(90deg,#00c9a7,#7c3aed,#ffb020)}
+
+.pack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.pack{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px 20px;display:flex;flex-direction:column;position:relative}
+.pack::before{content:"";position:absolute;top:0;inset-inline:0;height:6px;border-radius:20px 20px 0 0}
+.pack:nth-child(1)::before{background:linear-gradient(90deg,#00c9a7,#0ea5a4)}
+.pack:nth-child(2)::before{background:linear-gradient(90deg,#2563eb,#06b6d4)}
+.pack:nth-child(4)::before{background:linear-gradient(90deg,#e11d63,#f97316)}
+.pack.featured{background:linear-gradient(165deg,#1e1656,#3b1470 58%,#123b6d);color:#fff;border-color:transparent;
+  box-shadow:0 24px 48px rgba(76,29,149,.38)}
+.pack.featured::before{background:linear-gradient(90deg,#ffb020,#f97316,#e11d63)}
+.pack .tag{position:absolute;top:-14px;inset-inline-start:18px;background:linear-gradient(90deg,#ffc94d,#f97316);color:#3a1d00;
+  font-weight:800;font-size:13.5px;padding:3px 14px;border-radius:999px}
+.pack h3{font-size:21px;font-weight:900}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.price .amount{font-family:"Tajawal";font-size:42px;font-weight:900;line-height:1}
+.pack:nth-child(1) .amount{color:#009e82}
+.pack:nth-child(2) .amount{color:#2563eb}
+.pack:nth-child(4) .amount{color:#e11d63}
+.pack.featured .amount{color:#ffc94d}
+.price .cur{font-weight:700;color:var(--muted)}
+.pack.featured .cur{color:#cfcbf2}
+.vat{font-size:12.5px;font-weight:700;color:var(--muted)}
+.pack.featured .vat{color:#ffd27a}
+.pack .lines{margin:12px 0 16px;font-size:15.5px;display:grid;gap:2px;flex:1}
+.pack.featured .lines{color:#eceaff}
+
+/* Pay-activation toggle inside each package card */
+.pay-toggle{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:14px}
+.pack.featured .pay-toggle{border-top-color:rgba(255,255,255,.25)}
+.pay-toggle .q{font-weight:800;font-size:15px;margin:0 0 9px}
+.pay-toggle .q .free{display:inline-block;white-space:nowrap;background:var(--mint);color:#04332a;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-inline-start:6px;vertical-align:middle}
+.pay-toggle .q .fee{font-size:11.5px;font-weight:600;line-height:1.55;color:var(--muted);margin-inline-start:6px}
+.pack.featured .pay-toggle .q .fee{color:#cfcbf2}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn label{position:relative}
+.yn input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.yn .pill{display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid var(--line);
+  border-radius:12px;font-weight:800;font-size:15.5px;cursor:pointer;background:var(--surface);color:var(--ink)}
+.pack.featured .yn .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}
+.yn input:checked + .pill{border-color:var(--mint);background:var(--mint-soft);color:var(--ink)}
+.pack.featured .yn input:checked + .pill{background:rgba(0,201,167,.25);border-color:var(--mint);color:#fff}
+.yn input:focus-visible + .pill{outline:3px solid var(--amber);outline-offset:2px}
+.pay-toggle .note{margin:9px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.pack.featured .pay-toggle .note{color:#cfcbf2}
+.pack.featured .btn-primary{background:linear-gradient(120deg,#ffb020,#f97316);color:#3a1d00;box-shadow:0 12px 26px rgba(249,115,22,.45)}
+@media(max-width:980px){.pack-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pack-grid{grid-template-columns:1fr}}
+.one-line{text-align:center;color:var(--muted);font-size:15px;margin:24px auto 0;max-width:760px}
+.one-line b{color:var(--ink)}
+
+/* Order form */
+#order{background:linear-gradient(180deg,#e9e7ff,var(--bg) 82%)}
+@media (prefers-color-scheme:dark){#order{background:linear-gradient(180deg,#191544,var(--bg) 82%)}}
+.order-card{max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.order-card h3{font-size:17px;font-weight:800;margin:22px 0 11px}
+.order-card h3:first-child{margin-top:0}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.choice .box{display:block;border:2px solid var(--line);border-radius:15px;padding:12px 15px;cursor:pointer;min-height:62px}
+.choice .box b{font-family:"Tajawal";font-size:16.5px;display:block;line-height:1.4}
+.choice .box .p{float:inline-end;font-family:"Tajawal";font-weight:900;font-size:18px;color:var(--violet)}
+@media (prefers-color-scheme:dark){.choice .box .p{color:var(--mint)}}
+.choice .box .free{float:inline-end;background:var(--mint);color:#04332a;font-weight:800;font-size:12.5px;padding:1px 10px;border-radius:999px}
+.choice input:checked + .box{border-color:var(--violet);background:var(--mint-soft)}
+.choice input:focus-visible + .box{outline:3px solid var(--amber);outline-offset:2px}
+.pay-yes-note{margin:11px 0 0;background:color-mix(in srgb,#ffb020 14%,var(--surface));border:1.5px solid var(--amber);
+  border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.6}
+.fields{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:15px}
+.field label .req{color:var(--danger)}
+.field input{font-family:inherit;font-size:16.5px;color:var(--ink);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;width:100%}
+.field input:focus{outline:2px solid var(--violet);border-color:var(--violet)}
+.field .err{display:none;color:var(--danger);font-size:14px;font-weight:600}
+.field.invalid input{border-color:var(--danger)}
+.field.invalid .err{display:block}
+.agree{display:flex;gap:12px;align-items:center;cursor:pointer;padding:12px 14px;border-radius:12px;
+  background:var(--surface2);border:2px solid var(--line);font-weight:700;min-height:54px;margin-top:20px}
+.agree input{width:24px;height:24px;flex:none;accent-color:var(--violet)}
+.agree.checked{border-color:var(--violet)}
+.agree.invalid{border-color:var(--danger)}
+.summary{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:baseline;
+  margin:18px 0 14px;padding:14px 16px;background:var(--mint-soft);border-radius:14px;font-size:15.5px}
+.summary span{color:var(--muted)}
+.summary b{font-family:"Tajawal";font-size:17px;color:var(--ink)}
+.summary .total b{font-size:22px;color:var(--violet)}
+@media (prefers-color-scheme:dark){.summary .total b{color:var(--mint)}}
+.pay-methods{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
+@media(max-width:560px){.choice-grid{grid-template-columns:1fr}.order-card{padding:20px 16px}}
+
+.confirm{display:none;margin-top:20px;background:color-mix(in srgb,var(--mint) 11%,var(--surface));
+  border:2px solid var(--mint);border-radius:16px;padding:20px}
+.confirm.show{display:block}
+.confirm h3{margin:0 0 8px;font-size:19px;font-weight:900}
+.confirm p{margin:0;color:var(--muted);font-size:15px}
+.confirm .pay-now{display:none;width:100%;min-height:62px;margin-top:16px;
+  background:linear-gradient(120deg,#ffb020,#f97316);color:#3a1d00;font-size:20px;font-weight:900;
+  box-shadow:0 14px 30px rgba(249,115,22,.45)}
+.confirm .pay-now.show{display:flex}
+.confirm .copy{margin-top:12px;background:var(--surface);color:var(--violet);border:2px solid var(--violet)}
+@media (prefers-color-scheme:dark){.confirm .copy{color:var(--mint);border-color:var(--mint)}}
+.confirm.sending{border-color:var(--amber)}
+.confirm.error{border-color:var(--danger)}
+.confirm.error h3{color:var(--danger)}
+
+/* FAQ */
+.faq{max-width:720px;margin:0 auto;display:grid;gap:11px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:2px 20px}
+summary{cursor:pointer;font-weight:800;font-family:"Tajawal";font-size:16.5px;padding:15px 0;min-height:52px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .chev{flex:none;color:var(--violet);transition:transform .2s}
+@media (prefers-color-scheme:dark){summary .chev{color:var(--mint)}}
+details[open] summary .chev{transform:rotate(180deg)}
+details p{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+
+footer{background:linear-gradient(135deg,#0d0b2e,#2a1668 60%,#065f5b);color:#d9d6f7;padding:26px 0;text-align:center;font-size:14.5px}
+footer b{color:#fff;font-family:"Tajawal"}
+
+/* Chat assistant */
+.chat-fab{position:fixed;inset-inline-end:18px;z-index:70;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:9px;background:var(--grad);color:#fff;font-family:inherit;
+  font-weight:800;font-size:16.5px;border:0;cursor:pointer;border-radius:999px;padding:14px 22px;min-height:58px;
+  box-shadow:0 14px 32px rgba(76,29,149,.45)}
+.chat-fab svg{color:#ffc94d;flex:none}
+.chat-panel{position:fixed;inset-inline-end:18px;z-index:71;display:none;flex-direction:column;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(384px,calc(100vw - 32px));height:min(600px,calc(100dvh - 110px));
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 26px 60px rgba(0,40,32,.35);overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{background:linear-gradient(135deg,#171144,#4c1d95 62%,#065f5b);color:#f2f0ff;padding:15px 18px;
+  display:flex;align-items:center;gap:11px}
+.chat-head .avatar{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;color:#ffc94d;flex:none}
+.chat-head b{font-family:"Tajawal";font-size:17.5px;display:block;line-height:1.3}
+.chat-head .bot-tag{display:inline-block;background:var(--amber);color:#4a3200;font-size:11.5px;
+  font-weight:800;border-radius:999px;padding:0 9px;margin-inline-start:7px;vertical-align:middle}
+.chat-head small{color:#cfcbf2;font-size:13px;display:block}
+.chat-close{margin-inline-start:auto;background:rgba(255,255,255,.14);color:#fff;border:0;cursor:pointer;
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:86%;padding:11px 15px;border-radius:17px;font-size:15.5px;line-height:1.65;white-space:pre-line}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-inline-start-radius:5px;align-self:flex-start}
+.msg.user{background:#5b21b6;color:#f5f2ff;border-bottom-inline-end-radius:5px;align-self:flex-end}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:11px 14px 4px;background:var(--surface)}
+.chat-quick button{font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:42px;
+  padding:8px 14px;border-radius:999px;border:1.5px solid #c4b5fd;background:var(--mint-soft);color:var(--violet)}
+@media (prefers-color-scheme:dark){.chat-quick button{color:var(--mint)}}
+.chat-order{margin:10px 14px 0;width:calc(100% - 28px);min-height:50px;font-size:16px}
+.chat-form{display:flex;gap:9px;padding:12px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--surface)}
+.chat-form input{flex:1;font-family:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;min-height:50px;min-width:0}
+.chat-form input:focus{outline:2px solid var(--violet);border-color:var(--violet)}
+.chat-send{background:var(--grad);color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:800;
+  font-size:15.5px;border-radius:13px;padding:11px 18px;min-height:50px;flex:none}
+@media(max-width:560px){.nav{gap:8px}.brand{font-size:16px;gap:8px;min-width:0}.brand .mark{width:33px;height:33px}.brand small{font-size:11px}.nav-cta{padding:8px 12px;min-height:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary .chev{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.2-3h13.6L20 7"/><path d="M4 7h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 9z"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-5h5v5"/></svg>
+      </span>
+      <span>متجر كامل جاهز<small>خدمة من شركة إتش كي هورايزن HK Horizon</small></span>
+    </a>
+    <a class="nav-cta" href="#order">اطلب الآن</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <h1>متجرك الإلكتروني <span class="hl">جاهز للبيع</span></h1>
+    <p>نجهّز متجرك بالكامل ونختار لك المنصة الأنسب بعد الطلب — اختر باقتك وادفع وخلّص.</p>
+  </div>
+</div>
+
+<section id="packages">
+  <div class="wrap">
+    <h2 class="sec-title">اختر باقتك</h2>
+    <div class="pack-grid">
+
+      <article class="pack">
+        <h3>إنشاء المتجر الأساسي</h3>
+        <div class="price"><span class="amount">50</span><span class="cur">ر.س</span></div>
+        <span class="vat">شاملة الضريبة</span>
+        <p class="lines"><span>إعداد أساسي + حتى 5 منتجات.</span><span>تُخصم من الترقية خلال 14 يومًا.</span></p>
+        <div class="pay-toggle">
+          <p class="q">أضف تفعيل وسيلة دفع<span class="free">تفعيلنا مجاني</span><span class="fee">(رسوم منصة الدفع تبدأ من 99 ريالًا شهريًا تُدفع لها مباشرة)</span></p>
+          <div class="yn" role="radiogroup" aria-label="تفعيل وسيلة دفع مع باقة إنشاء المتجر الأساسي">
+            <label><input type="radio" name="pay-basic" value="yes" checked data-card-pay="basic"><span class="pill">نعم</span></label>
+            <label><input type="radio" name="pay-basic" value="no" data-card-pay="basic"><span class="pill">لا</span></label>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="#order" data-pick="basic">اختر هذه الباقة</a>
+      </article>
+
+      <article class="pack">
+        <h3>انطلاقة</h3>
+        <div class="price"><span class="amount">149</span><span class="cur">ر.س</span></div>
+        <span class="vat">شاملة الضريبة</span>
+        <p class="lines"><span>حتى 10 منتجات + ضبط الشحن.</span><span>تجربة طلب + صفحات وسياسات.</span></p>
+        <div class="pay-toggle">
+          <p class="q">أضف تفعيل وسيلة دفع<span class="free">تفعيلنا مجاني</span><span class="fee">(رسوم منصة الدفع تبدأ من 99 ريالًا شهريًا تُدفع لها مباشرة)</span></p>
+          <div class="yn" role="radiogroup" aria-label="تفعيل وسيلة دفع مع باقة انطلاقة">
+            <label><input type="radio" name="pay-launch" value="yes" checked data-card-pay="launch"><span class="pill">نعم</span></label>
+            <label><input type="radio" name="pay-launch" value="no" data-card-pay="launch"><span class="pill">لا</span></label>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="#order" data-pick="launch">اختر هذه الباقة</a>
+      </article>
+
+      <article class="pack featured">
+        <span class="tag">الباقة الرئيسية</span>
+        <h3>متجر كامل جاهز</h3>
+        <div class="price"><span class="amount">299</span><span class="cur">ر.س</span></div>
+        <span class="vat">شاملة الضريبة</span>
+        <p class="lines"><span>حتى 30 منتجًا + 3 بنرات.</span><span>كوبون أول طلب + تدريب 45 دقيقة.</span></p>
+        <div class="pay-toggle">
+          <p class="q">أضف تفعيل وسيلة دفع<span class="free">تفعيلنا مجاني</span><span class="fee">(رسوم منصة الدفع تبدأ من 99 ريالًا شهريًا تُدفع لها مباشرة)</span></p>
+          <div class="yn" role="radiogroup" aria-label="تفعيل وسيلة دفع مع باقة متجر كامل جاهز">
+            <label><input type="radio" name="pay-full" value="yes" checked data-card-pay="full"><span class="pill">نعم</span></label>
+            <label><input type="radio" name="pay-full" value="no" data-card-pay="full"><span class="pill">لا</span></label>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="#order" data-pick="full">اختر هذه الباقة</a>
+      </article>
+
+      <article class="pack">
+        <h3>إطلاق ونمو</h3>
+        <div class="price"><span class="amount">599</span><span class="cur">ر.س</span></div>
+        <span class="vat">شاملة الضريبة</span>
+        <p class="lines"><span>حتى 60 منتجًا + بكسلات التسويق.</span><span>دعم 30 يومًا + قائمة إطلاق.</span></p>
+        <div class="pay-toggle">
+          <p class="q">أضف تفعيل وسيلة دفع<span class="free">تفعيلنا مجاني</span><span class="fee">(رسوم منصة الدفع تبدأ من 99 ريالًا شهريًا تُدفع لها مباشرة)</span></p>
+          <div class="yn" role="radiogroup" aria-label="تفعيل وسيلة دفع مع باقة إطلاق ونمو">
+            <label><input type="radio" name="pay-growth" value="yes" checked data-card-pay="growth"><span class="pill">نعم</span></label>
+            <label><input type="radio" name="pay-growth" value="no" data-card-pay="growth"><span class="pill">لا</span></label>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="#order" data-pick="growth">اختر هذه الباقة</a>
+      </article>
+
+    </div>
+    <p class="one-line"><b>الأسعار شاملة الضريبة، والدفع 100% مقدمًا، واشتراك المنصة والدومين على التاجر.</b></p>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2 class="sec-title">أكمل طلبك</h2>
+    <form id="orderForm" class="order-card" novalidate>
+      <h3>1) باقتك</h3>
+      <div class="choice-grid" role="radiogroup" aria-label="اختيار الباقة">
+        <label class="choice">
+          <input type="radio" name="pack" value="basic">
+          <span class="box"><span class="p">50 ر.س</span><b>إنشاء المتجر الأساسي</b></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="pack" value="launch">
+          <span class="box"><span class="p">149 ر.س</span><b>انطلاقة</b></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="pack" value="full" checked>
+          <span class="box"><span class="p">299 ر.س</span><b>متجر كامل جاهز ★</b></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="pack" value="growth">
+          <span class="box"><span class="p">599 ر.س</span><b>إطلاق ونمو</b></span>
+        </label>
+      </div>
+
+      <h3>2) تفعيل وسيلة دفع</h3>
+      <div class="choice-grid" role="radiogroup" aria-label="تفعيل وسيلة دفع">
+        <label class="choice">
+          <input type="radio" name="payActivate" value="yes" checked>
+          <span class="box"><span class="free">مجانًا</span><b>نعم، أفعّل لي وسيلة الدفع</b></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="payActivate" value="no">
+          <span class="box"><b>لا، بدون تفعيل</b></span>
+        </label>
+      </div>
+      <p class="pay-yes-note" id="payYesNote" role="status"><b>تفعيلنا مجاني، واشتراك المنصة يبدأ من 99 ريالًا شهريًا يُدفع لجهة الدفع نفسها مباشرة، مو لنا.</b></p>
+
+      <h3>3) بياناتك</h3>
+      <div class="fields">
+        <div class="field" id="f-name">
+          <label for="name">الاسم <span class="req">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: محمد العتيبي">
+          <span class="err">فضلًا اكتب اسمك</span>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">رقم الجوال <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right">
+          <span class="err">فضلًا اكتب رقم جوال صحيح</span>
+        </div>
+        <div class="field" id="f-biz">
+          <label for="biz">اسم النشاط / المتجر <span class="req">*</span></label>
+          <input id="biz" name="biz" type="text" placeholder="مثال: متجر العطور الفاخرة">
+          <span class="err">فضلًا اكتب اسم نشاطك أو متجرك</span>
+        </div>
+      </div>
+
+      <label class="agree" id="agreeLabel">
+        <input type="checkbox" id="agree">
+        <span>أوافق على الشروط وأطلب تنفيذ الباقة المختارة</span>
+      </label>
+
+      <div class="summary" aria-live="polite">
+        <span>الباقة: <b id="sumPack">متجر كامل جاهز</b></span>
+        <span>تفعيل وسيلة دفع: <b id="sumPay">نعم (مجانًا)</b></span>
+        <span class="total">المستحق الآن: <b id="sumDue">299 ر.س</b></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn"><span id="submitText">إرسال الطلب والدفع الآن</span></button>
+      <p class="pay-methods">Apple Pay · مدى mada · Visa · Mastercard — عبر رابط دفع آمن</p>
+
+      <div class="confirm" id="confirmBox" role="status" aria-live="polite">
+        <h3 id="confirmTitle">جارٍ إرسال طلبك…</h3>
+        <p id="confirmNote">لحظة واحدة…</p>
+        <a class="btn pay-now" id="payNowBtn" href="https://payment.paylink.sa/pay/product/31974381000154123">ادفع الآن</a>
+        <button type="button" class="btn copy" id="copyBtn">انسخ ملخص الطلب</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec-title">أسئلة سريعة</h2>
+    <div class="faq">
+      <details>
+        <summary>على أي منصة بيكون متجري؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>نختار لك المنصة الأنسب لنشاطك بعد الطلب ونوجهك خطوة بخطوة. أسعارنا ثابتة أيًا كانت المنصة.</p>
+      </details>
+      <details>
+        <summary>كيف أدفع؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>الدفع 100% مقدمًا: أرسل النموذج وتنتقل مباشرة لرابط دفع آمن (Apple Pay، مدى، Visa، Mastercard).</p>
+      </details>
+      <details>
+        <summary>وش عن الشحن والتوصيل؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p>نضبطه داخل متجرك مع شركات توصيل موثوقة ويظهر لعميلك عند الطلب، من باقة انطلاقة فأعلى. تقدر تخليه على المشتري أو مجاني فوق مبلغ تحدده.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><b>متجر كامل جاهز</b> — خدمة من شركة إتش كي هورايزن HK Horizon</div>
+</footer>
+
+<button type="button" class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel">
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+  اسألنا
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="مساعد خدمة العملاء الآلي">
+  <div class="chat-head">
+    <span class="avatar" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+    </span>
+    <span>
+      <b>مساعد الخدمة<span class="bot-tag">مساعد آلي</span></b>
+      <small>يجاوبك فورًا عن الباقات والأسعار</small>
+    </span>
+    <button type="button" class="chat-close" id="chatClose" aria-label="إغلاق المحادثة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-quick" id="chatQuick" aria-label="أسئلة سريعة">
+    <button type="button" data-q="كم الأسعار؟">كم الأسعار؟</button>
+    <button type="button" data-q="كيف الدفع؟">كيف الدفع؟</button>
+    <button type="button" data-q="على أي منصة بيكون متجري؟">على أي منصة؟</button>
+    <button type="button" data-q="وش عن الشحن؟">الشحن؟</button>
+  </div>
+  <button type="button" class="btn btn-primary chat-order" id="chatOrder">ابدأ طلبك — متجر كامل جاهز 299 ر.س</button>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" autocomplete="off" placeholder="اكتب سؤالك هنا…" aria-label="اكتب سؤالك">
+    <button type="submit" class="chat-send">إرسال</button>
+  </form>
+</div>
+
+<script>
+(function(){
+  var PACKS = {
+    basic:  {name:"إنشاء المتجر الأساسي", price:50,  payUrl:"https://payment.paylink.sa/pay/product/31974351000154123"},
+    launch: {name:"انطلاقة",          price:149, payUrl:"https://payment.paylink.sa/pay/product/31974361000154123"},
+    full:   {name:"متجر كامل جاهز",   price:299, payUrl:"https://payment.paylink.sa/pay/product/31974381000154123"},
+    growth: {name:"إطلاق ونمو",       price:599, payUrl:"https://payment.paylink.sa/pay/product/31974391000154123"}
+  };
+  var PAY_YES_NOTE = "تفعيلنا مجاني، واشتراك المنصة يبدأ من 99 ريالًا شهريًا يُدفع لجهة الدفع نفسها مباشرة، مو لنا.";
+  var sending = false, payTimer = null;
+  function fmt(n){ return n + " ر.س"; }
+  function $(id){ return document.getElementById(id); }
+  function selected(){
+    var r = document.querySelector('input[name="pack"]:checked');
+    return r ? r.value : "full";
+  }
+  function selectedPay(){
+    var r = document.querySelector('input[name="payActivate"]:checked');
+    return r ? r.value : "yes";
+  }
+  function payLabel(){
+    return selectedPay() === "yes" ? "نعم، أفعّل لي وسيلة الدفع (مجانًا)" : "لا، بدون تفعيل";
+  }
+  /* Each package card keeps its own pay-activation choice. Choosing on a
+     card (or picking that package) reflects that card's choice in the form,
+     summary and order email — never changing the price or payment link. */
+  function setFormPay(value){
+    document.querySelectorAll('input[name="payActivate"]').forEach(function(r){ r.checked = (r.value === value); });
+  }
+  function cardPayValue(key){
+    var r = document.querySelector('[data-card-pay="' + key + '"]:checked');
+    return r ? r.value : "yes";
+  }
+  function setCardPay(key, value){
+    document.querySelectorAll('[data-card-pay="' + key + '"]').forEach(function(r){ r.checked = (r.value === value); });
+  }
+  function update(){
+    var p = PACKS[selected()];
+    $("sumPack").textContent = p.name;
+    $("sumPay").textContent = selectedPay() === "yes" ? "نعم (مجانًا)" : "لا";
+    $("payYesNote").hidden = selectedPay() !== "yes";
+    $("sumDue").textContent = fmt(p.price);
+  }
+  function pickPack(key){
+    var r = document.querySelector('input[name="pack"][value="' + key + '"]');
+    if(r){ r.checked = true; update(); }
+  }
+  document.querySelectorAll('input[name="pack"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      setFormPay(cardPayValue(r.value));
+      update();
+    });
+  });
+  document.querySelectorAll('input[name="payActivate"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      setCardPay(selected(), r.value);
+      update();
+    });
+  });
+  document.querySelectorAll("[data-card-pay]").forEach(function(r){
+    r.addEventListener("change", function(){
+      pickPack(r.getAttribute("data-card-pay"));
+      setFormPay(r.value);
+      update();
+    });
+  });
+  document.querySelectorAll("[data-pick]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var key = a.getAttribute("data-pick");
+      pickPack(key);
+      setFormPay(cardPayValue(key));
+      update();
+    });
+  });
+  var agree = $("agree");
+  agree.addEventListener("change", function(){
+    $("agreeLabel").classList.toggle("checked", agree.checked);
+    if(agree.checked) $("agreeLabel").classList.remove("invalid");
+  });
+  ["name","phone","biz"].forEach(function(id){
+    $(id).addEventListener("input", function(){ $(id).closest(".field").classList.remove("invalid"); });
+  });
+
+  $("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(sending) return;
+    var name = $("name").value.trim(), phone = $("phone").value.trim(), biz = $("biz").value.trim();
+    var ok = true, firstBad = null;
+    function check(id, valid){
+      $(id).closest(".field").classList.toggle("invalid", !valid);
+      if(!valid){ ok = false; if(!firstBad) firstBad = $(id); }
+    }
+    check("name", name.length >= 2);
+    check("phone", phone.replace(/[\s\-()]/g,"").replace(/^\+/,"").length >= 9 && /^[0-9+\s\-()]+$/.test(phone));
+    check("biz", biz.length >= 2);
+    if(!agree.checked){
+      ok = false;
+      $("agreeLabel").classList.add("invalid");
+      if(!firstBad) firstBad = agree;
+    }
+    if(!ok){
+      firstBad.focus({preventScroll:false});
+      firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    var packKey = selected(), p = PACKS[packKey], payChoice = selectedPay();
+    var lines = [
+      "طلب إنشاء متجر إلكتروني — شركة إتش كي هورايزن",
+      "الباقة: " + p.name + " — " + fmt(p.price) + " شاملة الضريبة",
+      "تفعيل وسيلة دفع: " + payLabel(),
+      ...(payChoice === "yes" ? ["ملاحظة: " + PAY_YES_NOTE] : []),
+      "المستحق الآن (100% مقدمًا): " + fmt(p.price),
+      "رابط الدفع: " + p.payUrl,
+      "الاسم: " + name,
+      "الجوال: " + phone,
+      "اسم النشاط: " + biz,
+      "موافقة الشروط: نعم"
+    ];
+    $("copyBtn").setAttribute("data-summary", lines.join(String.fromCharCode(10)));
+    $("copyBtn").textContent = "انسخ ملخص الطلب";
+    var box = $("confirmBox"), payBtn = $("payNowBtn");
+    box.classList.add("show"); box.classList.remove("error"); box.classList.add("sending");
+    payBtn.classList.remove("show");
+    if(payTimer){ clearTimeout(payTimer); payTimer = null; }
+    $("confirmTitle").textContent = "جارٍ إرسال طلبك…";
+    $("confirmNote").textContent = "لحظة واحدة، نرسل طلبك الآن…";
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    sending = true;
+    var submitBtn = $("submitBtn");
+    submitBtn.disabled = true;
+    $("submitText").textContent = "جارٍ إرسال الطلب…";
+
+    var payload = {
+      "_subject": "طلب جديد — إنشاء متجر إلكتروني",
+      "اسم العميل": name,
+      "رقم الجوال": phone,
+      "اسم النشاط": biz,
+      "الباقة المختارة": p.name + " — " + fmt(p.price) + " شاملة الضريبة",
+      "تفعيل وسيلة دفع": payLabel(),
+      "المبلغ المستحق الآن": fmt(p.price) + " (100% مقدمًا، شاملة الضريبة)",
+      "رابط دفع بيلينك": p.payUrl,
+      "موافقة الشروط": "نعم — وافق العميل على الشروط المعروضة في نموذج الطلب",
+      "نص الطلب الكامل": lines.join(String.fromCharCode(10))
+    };
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 20000) : null;
+    function finish(sent){
+      if(timer) clearTimeout(timer);
+      sending = false;
+      submitBtn.disabled = false;
+      box.classList.remove("sending");
+      if(sent){
+        box.classList.remove("error");
+        $("confirmTitle").textContent = "تم إرسال طلبك — أكمل الدفع الآن";
+        $("confirmNote").textContent = p.name + " · " + fmt(p.price) + " · تفعيل وسيلة دفع: " + payLabel() +
+          ". جارٍ تحويلك لصفحة الدفع الآمنة، أو اضغط الزر تحت.";
+        $("submitText").textContent = "إرسال طلب آخر";
+        payBtn.href = p.payUrl;
+        payBtn.textContent = "ادفع الآن — " + fmt(p.price);
+        payBtn.classList.add("show");
+        payTimer = setTimeout(function(){ window.location.assign(p.payUrl); }, 1800);
+      } else {
+        box.classList.add("error");
+        payBtn.classList.remove("show");
+        $("confirmTitle").textContent = "لم يتم إرسال طلبك";
+        $("confirmNote").textContent = "تحقق من اتصالك ثم اضغط «إعادة إرسال الطلب»، أو انسخ ملخص الطلب بالزر تحت.";
+        $("submitText").textContent = "إعادة إرسال الطلب";
+      }
+      box.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    if(!window.fetch){ finish(false); return; }
+    fetch("https://formspree.io/f/xrpkjgrg", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        finish(res.ok && data.ok !== false && !data.errors);
+      });
+    }).catch(function(){ finish(false); });
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = $("copyBtn").getAttribute("data-summary") || "";
+    function done(){ $("copyBtn").textContent = "تم النسخ ✓"; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  /* ===== Chat assistant: short answers only ===== */
+  var suggested = "full";
+  var fab = $("chatFab"), panel = $("chatPanel"), msgs = $("chatMsgs"),
+      input = $("chatInput"), orderBtn = $("chatOrder");
+  function setSuggested(key){
+    if(!PACKS[key]) return;
+    suggested = key;
+    orderBtn.textContent = "ابدأ طلبك — " + PACKS[key].name + " " + fmt(PACKS[key].price);
+  }
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  function norm(t){
+    return t.toLowerCase()
+      .replace(/[ً-ٰٟ]/g, "")
+      .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+      .replace(/[٠-٩]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩".indexOf(c); });
+  }
+  function has(t, words){
+    for(var i = 0; i < words.length; i++){ if(t.indexOf(words[i]) !== -1) return true; }
+    return false;
+  }
+  var PRICES = "الباقات شاملة الضريبة:\n• الأساسي 50 ر.س — حتى 5 منتجات\n• انطلاقة 149 ر.س — حتى 10 منتجات + شحن\n• متجر كامل جاهز 299 ر.س — حتى 30 منتجًا\n• إطلاق ونمو 599 ر.س — حتى 60 منتجًا\nوتفعيل وسيلة الدفع مجاني من عندنا في كلها.";
+  function answerFor(raw){
+    var t = norm(raw);
+    var num = t.match(/\d+/), count = num ? parseInt(num[0], 10) : null;
+    if(has(t, ["سلام", "مرحبا", "هلا", "اهلا"])) return {text:"أهلًا بك! اسألني عن الأسعار أو الدفع أو المنصة أو الشحن."};
+    if(has(t, ["منصه", "ايهما", "انسب"]))
+      return {text:"نختار لك المنصة الأنسب لنشاطك بعد الطلب ونوجهك خطوة بخطوة. أسعارنا ثابتة أيًا كانت المنصة."};
+    if(has(t, ["شحن", "توصيل"]))
+      return {text:"نضبط الشحن داخل متجرك مع شركات توصيل موثوقة، من باقة انطلاقة فأعلى. تقدر تخليه على المشتري أو مجاني فوق مبلغ تحدده."};
+    if(has(t, ["وسيله دفع", "تفعيل", "بوابه دفع"]))
+      return {text:"تفعيل وسيلة الدفع مجاني من عندنا في كل الباقات، تختار نعم أو لا. " + PAY_YES_NOTE};
+    if(has(t, ["ترقيه", "تخصم", "عربون"]))
+      return {pack:"basic", text:"الـ50 ر.س تُخصم كاملة من أي ترقية خلال 14 يومًا، فتدفع الفرق فقط."};
+    if(has(t, ["الاساسي", "اساسيه", "مجاني"]))
+      return {pack:"basic", text:"الأساسي 50 ر.س شاملة الضريبة: إعداد أساسي + حتى 5 منتجات، وتُخصم من الترقية خلال 14 يومًا."};
+    if(has(t, ["مده", "وقت", "تسليم", "تنفيذ", "متى"]))
+      return {text:"نبدأ فور استلام بياناتك وصور منتجاتك، ونتواصل معك بعد الطلب لتحديد موعد التسليم حسب باقتك."};
+    if(has(t, ["دفع", "بطاقه", "ادفع", "apple", "visa", "mada", "فيزا", "مدى"]))
+      return {text:"الدفع 100% مقدمًا: أرسل النموذج وتنتقل مباشرة لرابط دفع آمن (Apple Pay، مدى، Visa، Mastercard)."};
+    if(has(t, ["ضريبه", "فاتوره", "شامل"]))
+      return {text:"نعم، كل الأسعار شاملة الضريبة وتصدر بها فاتورة ضريبية من شركة إتش كي هورايزن."};
+    if(has(t, ["دومين", "اشتراك", "نطاق"]))
+      return {text:"اشتراك المنصة والدومين على التاجر ويدفعهما للمنصة مباشرة. أسعارنا مقابل تجهيز متجرك فقط."};
+    if(has(t, ["منتج", "منتجات"]) && count !== null){
+      if(count <= 5) return {pack:"basic", text:"الأساسي (50 ر.س) يكفيك: حتى 5 منتجات."};
+      if(count <= 10) return {pack:"launch", text:"انطلاقة (149 ر.س) مناسبة لك: حتى 10 منتجات + شحن."};
+      if(count <= 30) return {pack:"full", text:"متجر كامل جاهز (299 ر.س) مناسب لك: حتى 30 منتجًا."};
+      return {pack:"growth", text:"إطلاق ونمو (599 ر.س) مناسب لك: حتى 60 منتجًا."};
+    }
+    if(has(t, ["انطلاقه"]) && !has(t, ["نمو"]))
+      return {pack:"launch", text:"انطلاقة 149 ر.س: حتى 10 منتجات + ضبط الشحن + تجربة طلب + صفحات وسياسات."};
+    if(has(t, ["كامل جاهز", "الرئيسيه"]))
+      return {pack:"full", text:"متجر كامل جاهز 299 ر.س: حتى 30 منتجًا + 3 بنرات + كوبون أول طلب + تدريب 45 دقيقة."};
+    if(has(t, ["نمو", "بكسل", "اعلان", "تسويق"]))
+      return {pack:"growth", text:"إطلاق ونمو 599 ر.س: حتى 60 منتجًا + بكسلات التسويق + دعم 30 يومًا."};
+    if(has(t, ["فرق", "باقه", "باقات", "سعر", "اسعار", "كم", "تكلفه"]))
+      return {text:PRICES};
+    if(has(t, ["تحتاجون", "المطلوب", "صور", "شعار", "بيانات"]))
+      return {text:"نحتاج اسم نشاطك وصور منتجاتك وأسعارها. ونشتغل بصلاحيات وصول من حسابك، بدون كلمة مرورك."};
+    if(has(t, ["كلمه مرور", "صلاحيات", "حسابي", "باسمي"]))
+      return {text:"ما نحتاج كلمة مرورك. نشتغل بصلاحيات وصول تمنحها من حسابك، والمتجر باسمك من أول يوم."};
+    if(has(t, ["مبيعات", "ضمان", "ربح"]))
+      return {text:"ما نوعد بمبيعات. نجهّز متجرك بشكل صحيح حسب باقتك، والباقي على منتجك وتسويقك."};
+    if(has(t, ["طلب", "اطلب", "ابدا", "اشترك", "سجل"]))
+      return {text:"اضغط «ابدأ طلبك» تحت وعبّ النموذج، ثم ادفع مباشرة وخلّص."};
+    if(has(t, ["منتج", "منتجات"]))
+      return {text:"كم عدد منتجاتك تقريبًا؟ أرشح لك الباقة المناسبة."};
+    return {text:"عذرًا، ما فهمت سؤالك. جرّب أحد الأسئلة السريعة تحت، أو اضغط «ابدأ طلبك»."};
+  }
+  var greeted = false;
+  function openChat(){
+    panel.classList.add("open");
+    fab.setAttribute("aria-expanded", "true");
+    if(!greeted){
+      greeted = true;
+      addMsg("أهلًا بك! أنا مساعد آلي أجاوبك عن الباقات والأسعار. اسألني أو اضغط أحد الأسئلة السريعة:", "bot");
+    }
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+  function closeChat(){
+    panel.classList.remove("open");
+    fab.setAttribute("aria-expanded", "false");
+    fab.focus();
+  }
+  fab.addEventListener("click", function(){
+    if(panel.classList.contains("open")){ closeChat(); } else { openChat(); }
+  });
+  $("chatClose").addEventListener("click", closeChat);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && panel.classList.contains("open")) closeChat();
+  });
+  function ask(q){
+    addMsg(q, "user");
+    var a = answerFor(q);
+    if(a.pack) setSuggested(a.pack);
+    setTimeout(function(){ addMsg(a.text, "bot"); }, 320);
+  }
+  document.querySelectorAll("#chatQuick button").forEach(function(b){
+    b.addEventListener("click", function(){ ask(b.getAttribute("data-q")); });
+  });
+  $("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = input.value.trim();
+    if(!q) return;
+    input.value = "";
+    ask(q);
+  });
+  orderBtn.addEventListener("click", function(){
+    pickPack(suggested);
+    setFormPay(cardPayValue(suggested));
+    update();
+    panel.classList.remove("open");
+    fab.setAttribute("aria-expanded", "false");
+    $("order").scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){ $("name").focus({preventScroll:true}); }, 650);
+  });
+
+  setSuggested("full");
+  update();
+})();
+</script>
+</body>
+</html>
